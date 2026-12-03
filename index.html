@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SAT Desmos — Free Digital SAT Math Crash Course &amp; Practice</title>
+  <meta name="description" content="100% free Digital SAT Math &amp; Desmos crash course with a built-in live Desmos graphing calculator, regression &amp; slider mastery, interactive practice drills, and an Advanced Geometry lab." />
+
+  <!-- Fonts: Plus Jakarta Sans (headings), Inter (body), JetBrains Mono (Desmos keystrokes) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- KaTeX for crisp textbook math rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <!-- Desmos Graphing Calculator API (same engine built into Bluebook) -->
+  <script src="https://www.desmos.com/api/v1.11/calculator.js?apiKey=dcb31709b452b1cf9dc26972add0fda6"></script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Navigation Header -->
+  <header class="topbar" role="banner">
+    <div class="topbar-left">
+      <a href="#course" class="brand" id="brand-home" aria-label="SAT Desmos Home">
+        <span class="brand-mark" aria-hidden="true">f(x)</span>
+        <span class="brand-text">
+          <span class="brand-title">SAT Desmos</span>
+          <span class="brand-sub">100% Free Crash Course</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <button class="nav-tab active" data-tab="course" id="nav-course">
+          <span>Desmos Course</span>
+          <span class="nav-count" id="course-progress-pill">0/15</span>
+        </button>
+        <button class="nav-tab" data-tab="practice" id="nav-practice">
+          <span>Practice Arena</span>
+          <span class="nav-count" id="practice-progress-pill">0/24</span>
+        </button>
+        <button class="nav-tab" data-tab="geometry" id="nav-geometry">
+          <span>Advanced Geometry</span>
+        </button>
+        <button class="nav-tab" data-tab="cheatsheet" id="nav-cheatsheet">
+          <span>Cheat Sheet</span>
+        </button>
+      </nav>
+    </div>
+
+    <div class="topbar-right">
+      <button class="icon-btn mobile-calc-toggle" id="mobile-calc-toggle" aria-label="Toggle Desmos Calculator">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="8" y2="10.01"/><line x1="12" y1="10" x2="12" y2="10.01"/><line x1="16" y1="10" x2="16" y2="10.01"/><line x1="8" y1="14" x2="8" y2="14.01"/><line x1="12" y1="14" x2="12" y2="14.01"/><line x1="16" y1="14" x2="16" y2="14.01"/><line x1="8" y1="18" x2="16" y2="18"/></svg>
+        <span>Desmos</span>
+      </button>
+
+      <button class="icon-btn" id="toggle-calc-pane" title="Show or hide calculator panel" aria-label="Toggle Calculator Pane">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="12" y1="3" x2="12" y2="21"/></svg>
+        <span class="hide-sm" id="toggle-calc-label">Hide Desmos</span>
+      </button>
+
+      <button class="icon-btn" id="theme-toggle" title="Switch light or dark theme" aria-label="Toggle Dark Mode">
+        <svg id="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg id="theme-icon-sun" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Bluebook-Style Split Workspace -->
+  <div class="workspace" id="workspace">
+    <!-- Left Content Pane -->
+    <main class="content-pane" id="content-pane" role="main">
+      <!-- Dynamic view renders here -->
+      <div id="view-root"></div>
+    </main>
+
+    <!-- Draggable Split Handle (Desktop) -->
+    <div class="split-handle" id="split-handle" role="separator" aria-orientation="vertical" aria-label="Resize calculator panel" tabindex="0"></div>
+
+    <!-- Right Persistent Live Desmos Pane -->
+    <aside class="calc-pane" id="calc-pane" aria-label="Live Desmos Graphing Calculator">
+      <div class="calc-toolbar">
+        <div class="calc-toolbar-left">
+          <span class="calc-dot" aria-hidden="true"></span>
+          <span class="calc-title">Bluebook Desmos</span>
+          <span class="calc-status" id="calc-loaded-badge">Ready</span>
+        </div>
+        <div class="calc-toolbar-actions">
+          <button class="calc-btn" id="calc-deg-rad" title="Toggle Degrees / Radians">DEG</button>
+          <button class="calc-btn" id="calc-clear" title="Clear all expressions">Clear</button>
+          <button class="calc-btn mobile-only" id="mobile-calc-close" aria-label="Close calculator">Done</button>
+        </div>
+      </div>
+
+      <div class="calc-container" id="desmos-calculator"></div>
+
+      <div class="calc-footer">
+        <span>Tip: Use <kbd>~</kbd> for regression, <kbd>→</kbd> to exit roots/exponents, and never use <kbd>r</kbd> as a slider.</span>
+        <a href="https://www.desmos.com/testing/cb-sat-ap/graphing" target="_blank" rel="noopener noreferrer" class="calc-ext-link">SAT Test Mode ↗</a>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Toast notification for Desmos loads / feedback -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Modular Data & App Scripts -->
+  <script src="data/lessons.js"></script>
+  <script src="data/questions.js"></script>
+  <script src="data/geometry.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

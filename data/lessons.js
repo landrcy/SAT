@@ -1,0 +1,472 @@
+/* ==========================================================================
+   SAT Desmos Crash Course — 15 Lessons across 4 Mastery Units
+   Every lesson includes exact Desmos keystrokes, live Desmos API expressions,
+   gotcha warnings, and an interactive Quick Check.
+   ========================================================================== */
+
+window.SAT_UNITS = [
+  { id: 'u1', label: 'Unit 1: Foundations & Gotchas' },
+  { id: 'u2', label: 'Unit 2: Quadratics & Sliders' },
+  { id: 'u3', label: 'Unit 3: Regression (~) Superpower' },
+  { id: 'u4', label: 'Unit 4: Stats, Percents & Circles' }
+];
+
+window.SAT_LESSONS = [
+  /* ======================= UNIT 1 ======================= */
+  {
+    id: 'l1',
+    unit: 'u1',
+    num: 1,
+    title: 'One-Variable Equations',
+    method: 'desmos',
+    methodLabel: 'Desmos Winner',
+    summary: 'Solve any nasty single-variable equation in 5 seconds without doing algebra — Desmos draws a vertical line right on the answer.',
+    steps: [
+      'Type the entire equation into Line 1 using <code>x</code> (even if the problem uses <code>t</code>, <code>n</code>, or <code>w</code> — always swap the unknown to <code>x</code>).',
+      'Desmos draws a vertical line at every real solution. Click the vertical line to read the exact x-coordinate.',
+      '<strong>Backup (when no line appears):</strong> Split the equation into two lines: <code>y = (left side)</code> and <code>y = (right side)</code>, then click where the two graphs intersect!'
+    ],
+    desmosPreview: [
+      '(3x - 5)/4 = x - 3'
+    ],
+    desmosExpressions: [
+      { id: 'ex1', latex: '\\frac{3x-5}{4}=x-3' }
+    ],
+    trap: '<strong>Watch out:</strong> If a square-root or fraction equation has an extraneous solution, Desmos automatically hides fake solutions — every vertical line it draws is a real, valid solution.',
+    quickCheck: {
+      prompt: 'Load or type \\(\\frac{3x - 5}{4} = x - 3\\) into Desmos. What is the value of \\(x\\)?',
+      answer: '7',
+      hint: 'Click the vertical line on the x-axis to see its x-coordinate.'
+    }
+  },
+  {
+    id: 'l2',
+    unit: 'u1',
+    num: 2,
+    title: 'Systems of Equations',
+    method: 'desmos',
+    methodLabel: 'Desmos Winner',
+    summary: 'Never do elimination or substitution by hand on a 2-variable system — graph both equations and click the gray intersection dot.',
+    steps: [
+      'Type Equation 1 on Line 1 and Equation 2 on Line 2 exactly as written (you do <em>not</em> need to isolate <code>y</code> first!).',
+      'Click the gray dot where the two lines cross. The point <code>(x, y)</code> gives both variables at once.',
+      '<strong>Special cases:</strong> Parallel lines that never cross = <strong>no solution</strong>. Two lines stacked right on top of each other = <strong>infinitely many solutions</strong>.'
+    ],
+    desmosPreview: [
+      '2x + y = 17',
+      '3x - y = 8'
+    ],
+    desmosExpressions: [
+      { id: 'ex1', latex: '2x+y=17' },
+      { id: 'ex2', latex: '3x-y=8' }
+    ],
+    trap: '<strong>SAT Trap:</strong> Always re-read the final question! Half the time they ask for <code>x + y</code> or <code>2x</code> instead of just <code>x</code>.',
+    quickCheck: {
+      prompt: 'Graph \\(2x + y = 17\\) and \\(3x - y = 8\\) in Desmos. What is the value of \\(x + y\\)?',
+      answer: '12',
+      hint: 'They intersect at (5, 7), so x + y = 5 + 7.'
+    }
+  },
+  {
+    id: 'l3',
+    unit: 'u1',
+    num: 3,
+    title: 'Inequalities & Overlap',
+    method: 'desmos',
+    methodLabel: 'Desmos Winner',
+    summary: 'Graph both inequalities and plot the answer-choice points directly — the right answer sits inside the double-shaded region.',
+    steps: [
+      'Type both inequalities on Lines 1 and 2. For ≤ or ≥, just type <code>&lt;=</code> or <code>&gt;=</code> on your keyboard.',
+      'Notice the boundary line: <strong>dashed</strong> means &lt; or &gt; (points on the line do <em>not</em> count); <strong>solid</strong> means ≤ or ≥ (points on the line <em>do</em> count).',
+      'To test multiple-choice points, type them on Line 3 like <code>(2, 5)</code> and check if the dot lands inside the double-shaded overlap.'
+    ],
+    desmosPreview: [
+      'y > 2x - 1',
+      'y <= -x + 8',
+      '(2, 5)'
+    ],
+    desmosExpressions: [
+      { id: 'ex1', latex: 'y>2x-1' },
+      { id: 'ex2', latex: 'y\\le -x+8' },
+      { id: 'ex3', latex: '(2,5)', showLabel: true }
+    ],
+    trap: '<strong>SAT Trap:</strong> A point sitting right on a <em>dashed</em> boundary line is NOT a solution. Only solid lines include their boundary!',
+    quickCheck: {
+      prompt: 'Look at the boundary intersection of \\(y > 2x - 1\\) and \\(y \\le -x + 8\\) in Desmos. What is the y-coordinate where the two boundary lines cross?',
+      answer: '5',
+      hint: 'Click the intersection of the two boundary lines: (3, 5).'
+    }
+  },
+  {
+    id: 'l4',
+    unit: 'u1',
+    num: 4,
+    title: 'The 7 Desmos Gotchas',
+    method: 'desmos',
+    methodLabel: 'Must Know',
+    summary: 'Seven tiny Desmos quirks that trip up 90% of students on test day — learn them once and never get burned.',
+    steps: [
+      '<strong>Never use <code>r</code> as a slider!</strong> Desmos treats <code>r</code> as polar coordinates (a circle). Always use <code>a</code>, <code>b</code>, or <code>k</code> instead. Also avoid <code>e</code> and <code>i</code>.',
+      '<strong>Press <kbd>→</kbd> to escape</strong> fractions, exponents, and square roots. Example: typing <code>sqrt(9) + 2</code> without pressing <kbd>→</kbd> puts <code>+ 2</code> inside the root!',
+      '<strong>Check DEG vs RAD:</strong> Click the wrench icon (or our <code>DEG</code> button above). SAT trig problems in degrees need <strong>Degrees</strong>; radians (like <code>π/3</code>) need <strong>Radians</strong>.',
+      '<strong>Swap variables to <code>x</code> and <code>y</code>:</strong> If an equation uses <code>t</code> and <code>h</code>, type <code>x</code> and <code>y</code> so Desmos graphs it immediately.'
+    ],
+    desmosPreview: [
+      'sin(30)',
+      'sqrt(16) + 5'
+    ],
+    desmosExpressions: [
+      { id: 'ex1', latex: '\\sin(30)' },
+      { id: 'ex2', latex: '\\sqrt{16}+5' }
+    ],
+    trap: '<strong>Keyboard speed boost:</strong> Type <code>sqrt</code> for √, <code>pi</code> for π, <code>/</code> for a fraction, <code>^</code> for an exponent, and <code>~</code> (Shift + key left of 1) for regression.',
+    quickCheck: {
+      prompt: 'Make sure Desmos is in <strong>DEG</strong> mode and evaluate \\(\\sin(30^\\circ)\\). Enter the decimal value.',
+      answer: '0.5',
+      hint: 'Click the DEG button in the calculator toolbar if you see -0.988 instead of 0.5!'
+    }
+  },
+
+  /* ======================= UNIT 2 ======================= */
+  {
+    id: 'l5',
+    unit: 'u2',
+    num: 5,
+    title: 'Parabola Anatomy',
+    method: 'desmos',
+    methodLabel: 'Desmos Winner',
+    summary: 'Read the vertex, minimum/maximum value, x-intercepts, and y-intercept straight off gray clickable dots.',
+    steps: [
+      'Type the quadratic directly: <code>f(x) = 2x^2 - 12x + 25</code> (remember <kbd>→</kbd> after <code>^2</code>).',
+      'Click the parabola — Desmos highlights the <strong>vertex</strong>, <strong>x-intercepts</strong>, and <strong>y-intercept</strong> as clickable gray dots.',
+      '<strong>Read carefully:</strong> "What is the minimum/maximum value?" = the <strong>y-coordinate</strong> of the vertex. "For what value of x does the minimum occur?" = the <strong>x-coordinate</strong>!'
+    ],
+    desmosPreview: [
+      'f(x) = 2x^2 - 12x + 25'
+    ],
+    desmosExpressions: [
+      { id: 'ex1', latex: 'f(x)=2x^2-12x+25' }
+    ],
+    trap: '<strong>SAT Trap:</strong> Mixing up the x-coordinate and y-coordinate of the vertex is one of the most common 20-point mistakes on Module 2.',
+    quickCheck: {
+      prompt: 'Graph \\(f(x) = 2x^2 - 12x + 25\\) in Desmos. What is the <strong>minimum value</strong> of \\(f(x)\\)?',
+      answer: '7',
+      hint: 'Click the bottom vertex dot (3, 7). The minimum value is the y-coordinate: 7.'
+    }
+  },
+  {
+    id: 'l6',
+    unit: 'u2',
+    num: 6,
+    title: 'Sliders for Constants (k)',
+    method: 'desmos',
+    methodLabel: 'Desmos Winner',
+    summary: 'Destroy "no real solutions" and "least integer k" quadratic problems in 10 seconds with the 1-line slider trick.',
+    steps: [
+      'Type the equation directly on Line 1: <code>kx^2 - 12x + 10 = 0</code> (press <kbd>→</kbd> after <code>^2</code>).',
+      'Click <strong>all</strong> to add a slider for <code>k</code>. Click the slider bounds and set <strong>Step: 1</strong> if the problem says <em>integer</em>.',
+      'Slide <code>k</code> up until the vertical solution lines <strong>completely vanish</strong> (no real solutions) — or until two lines merge into one (exactly one solution).'
+    ],
+    desmosPreview: [
+      'kx^2 - 12x + 10 = 0',
+      'k = 4  (step: 1)'
+    ],
+    desmosExpressions: [
+      { id: 'ex1', latex: 'kx^2-12x+10=0' },
+      { id: 'ex2', latex: 'k=4', sliderBounds: { min: '-5', max: '15', step: '1' } }
+    ],
+    trap: '<strong>Check both directions!</strong> Sometimes the question asks for the <em>least</em> integer and sometimes the <em>greatest</em> integer. Test the integer right next to it (like k = 3 vs k = 4) to be 100% sure.',
+    quickCheck: {
+      prompt: 'For \\(kx^2 - 12x + 10 = 0\\) where \\(k\\) is a positive integer, what is the <strong>least</strong> value of \\(k\\) that gives <strong>no real solutions</strong>?',
+      answer: '4',
+      hint: 'At k = 3 you still see two vertical lines. At k = 4 they vanish!'
+    }
+  },
+  {
+    id: 'l7',
+    unit: 'u2',
+    num: 7,
+    title: 'Function Shifts & Zeros',
+    method: 'desmos',
+    methodLabel: 'Desmos Winner',
+    summary: 'Solve tricky shifted-zero questions like g(7 − w) = 0 in two lines — without ever double-counting a squared root!',
+    steps: [
+      'Line 1: Define the given function: <code>g(x) = x(x - 4)(x + 5)^2</code>.',
+      'Line 2: Graph the shifted version by replacing <code>w</code> with <code>x</code>: <code>y = g(6 - x)</code>.',
+      'Click every x-intercept of the new graph (both crossings and bounce points) and add their x-coordinates on Line 3!'
+    ],
+    desmosPreview: [
+      'g(x) = x(x - 4)(x + 5)^2',
+      'y = g(6 - x)'
+    ],
+    desmosExpressions: [
+      { id: 'ex1', latex: 'g(x)=x(x-4)(x+5)^2', hidden: true },
+      { id: 'ex2', latex: 'y=g(6-x)' }
+    ],
+    trap: '<strong>Why Desmos saves points here:</strong> By hand, people often double-count the squared factor <code>(x + 5)^2</code>. On Desmos, it shows up as ONE single dot on the x-axis, so you can\'t double-count it.',
+    quickCheck: {
+      prompt: 'Given \\(g(x) = x(x - 4)(x + 5)^2\\) and \\(g(6 - w) = 0\\), what is the <strong>sum of all possible values of \\(w\\)</strong>?',
+      answer: '19',
+      hint: 'The x-intercepts of y = g(6 - x) are 2, 6, and 11. Add 2 + 6 + 11.'
+    }
+  },
+  {
+    id: 'l8',
+    unit: 'u2',
+    num: 8,
+    title: 'Equivalent Expressions',
+    method: 'both',
+    methodLabel: 'Desmos or Hand',
+    summary: 'Test "which expression is equivalent to..." by graphing the original and seeing which choice overlaps 100% — or plugging in a = 2.',
+    steps: [
+      '<strong>1-variable expressions:</strong> Graph <code>y = (original expression)</code>, then graph the answer choices. The correct choice overlaps the original curve completely!',
+      '<strong>Multi-variable expressions:</strong> Assign simple non-trivial numbers like <code>a = 2</code>, <code>b = 3</code> (avoid 0 and 1!) and type the original + each choice — the matching decimal wins.',
+      '<strong>When by hand is faster:</strong> For adding two rational fractions with a factorable denominator, factoring the bigger denominator by hand is often quicker.'
+    ],
+    desmosPreview: [
+      'a = 2',
+      '(6a^2 + 12a) / (3a)'
+    ],
+    desmosExpressions: [
+      { id: 'ex1', latex: 'a=2' },
+      { id: 'ex2', latex: '\\frac{6a^2+12a}{3a}' }
+    ],
+    trap: '<strong>Never plug in 0 or 1!</strong> Both <code>x</code> and <code>x^2</code> equal 1 when x = 1, so two wrong choices can accidentally tie. Always use <code>2</code>, <code>3</code>, or <code>5</code>.',
+    quickCheck: {
+      prompt: 'Evaluate \\(\\frac{6a^2 + 12a}{3a}\\) when \\(a = 2\\) in Desmos.',
+      answer: '8',
+      hint: 'With a = 2, (6(4) + 24) / 6 = 48 / 6 = 8.'
+    }
+  },
+
+  /* ======================= UNIT 3 ======================= */
+  {
+    id: 'l9',
+    unit: 'u3',
+    num: 9,
+    title: 'Table Regressions (~)',
+    method: 'desmos',
+    methodLabel: 'Desmos Superpower',
+    summary: 'Given 2+ points from a linear, quadratic, or exponential function, let Desmos regression (~) spit out the exact equation in 10 seconds.',
+    steps: [
+      'Click <strong>+</strong> (top-left) → <strong>Table</strong> (shortcut: <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>T</kbd>). Enter the given points in <code>x1</code> and <code>y1</code>.',
+      'On Line 2, type your model using <code>~</code> (Shift + key left of 1):<br>• Linear: <code>y1 ~ mx1 + b</code><br>• Quadratic: <code>y1 ~ ax1^2 + bx1 + c</code><br>• Exponential: <code>y1 ~ ab^x1</code>',
+      'Read the exact numbers right out of the <strong>PARAMETERS</strong> box below Line 2!'
+    ],
+    desmosPreview: [
+      'Table: (2, 11) and (6, 27)',
+      'y1 ~ mx1 + b'
+    ],
+    desmosExpressions: [
+      {
+        id: 'tbl1',
+        type: 'table',
+        columns: [
+          { latex: 'x_1', values: ['2', '6'] },
+          { latex: 'y_1', values: ['11', '27'] }
+        ]
+      },
+      { id: 'reg1', latex: 'y_1 \\sim mx_1 + b' }
+    ],
+    trap: '<strong>Pro tip:</strong> You don\'t need to manually subscript the 1 — just type <code>y1</code> and <code>x1</code> and Desmos automatically turns 1 into a subscript.',
+    quickCheck: {
+      prompt: 'A linear function passes through \\((2, 11)\\) and \\((6, 27)\\). Use <code>y1 ~ mx1 + b</code> in Desmos to find the y-intercept \\(b\\).',
+      answer: '3',
+      hint: 'Check the PARAMETERS box under y1 ~ mx1 + b: m = 4 and b = 3.'
+    }
+  },
+  {
+    id: 'l10',
+    unit: 'u3',
+    num: 10,
+    title: 'Hidden Functions in Fractions',
+    method: 'desmos',
+    methodLabel: 'Hard M2 Destroyer',
+    summary: 'Destroy Hard Module 2 table problems like g(x) = f(x)/(x + 2) where f is linear — plug mx1 + b straight into the fraction!',
+    steps: [
+      'Enter the given table of <code>(x, g(x))</code> values into a Desmos table (<code>x1</code> and <code>y1</code>).',
+      'Since the problem says <strong>f is a linear function</strong>, replace <code>f(x)</code> with <code>mx1 + b</code> right inside the given fraction.',
+      'Type on Line 2: <code>y1 ~ (mx1 + b)/(x1 + 2)</code>. Desmos immediately solves for both slope <code>m</code> and y-intercept <code>b</code>!'
+    ],
+    desmosPreview: [
+      'Table: (-4, 0), (1, 5), (4, 4)',
+      'y1 ~ (mx1 + b)/(x1 + 2)'
+    ],
+    desmosExpressions: [
+      {
+        id: 'tbl1',
+        type: 'table',
+        columns: [
+          { latex: 'x_1', values: ['-4', '1', '4'] },
+          { latex: 'y_1', values: ['0', '5', '4'] }
+        ]
+      },
+      { id: 'reg1', latex: 'y_1 \\sim \\frac{mx_1 + b}{x_1 + 2}' }
+    ],
+    trap: '<strong>Works for quadratics too!</strong> If a question says <em>f is a quadratic function</em>, just replace <code>f(x)</code> with <code>ax1^2 + bx1 + c</code> inside the exact same regression.',
+    quickCheck: {
+      prompt: 'Using the loaded table for \\(g(x) = \\frac{f(x)}{x + 2}\\) where \\(f\\) is linear, what is the y-intercept \\(b\\) of \\(y = f(x)\\)?',
+      answer: '12',
+      hint: 'Look at the PARAMETERS box: m = 3 and b = 12!'
+    }
+  },
+  {
+    id: 'l11',
+    unit: 'u3',
+    num: 11,
+    title: 'The "Illegal" Tilde Trick',
+    method: 'desmos',
+    methodLabel: 'Hard M2 Destroyer',
+    summary: 'When two expressions with unknown constants (a, b, c) are equal for ALL values of x, give Desmos a list x1 = [2, 3, 5, 7] and run LHS ~ RHS!',
+    steps: [
+      'Line 1: Create a quick list of test values for <code>x1</code> (use at least as many numbers as unknown constants): <code>x1 = [2, 3, 5, 7]</code>.',
+      'Line 2: Type the entire equation, replacing every <code>x</code> with <code>x1</code> and replacing <code>=</code> with <code>~</code>.',
+      'Desmos solves for <strong>every single constant simultaneously</strong> in the PARAMETERS box!'
+    ],
+    desmosPreview: [
+      'x1 = [2, 3, 5, 7]',
+      '(ax1 + 4)(2x1 - b) ~ 6x1^2 + cx1 - 20'
+    ],
+    desmosExpressions: [
+      { id: 'ex1', latex: 'x_1=[2,3,5,7]' },
+      { id: 'ex2', latex: '(ax_1+4)(2x_1-b) \\sim 6x_1^2+cx_1-20' }
+    ],
+    trap: '<strong>Watch out for constraints:</strong> If the problem says <code>x > 5</code>, just pick numbers that obey it, like <code>x1 = [6, 7, 8, 9]</code>. Also check that <code>R^2 = 1</code> (perfect fit)!',
+    quickCheck: {
+      prompt: 'If \\((ax + 4)(2x - b) = 6x^2 + cx - 20\\) for all \\(x\\), use the tilde trick to find the value of \\(c\\).',
+      answer: '-7',
+      hint: 'Load the example into Desmos and check c in the PARAMETERS box: a = 3, b = 5, c = -7.'
+    }
+  },
+  {
+    id: 'l12',
+    unit: 'u3',
+    num: 12,
+    title: '2-Point Quadratics + Fixed Constant',
+    method: 'both',
+    methodLabel: 'Desmos or Hand',
+    summary: 'When a quadratic passes through 2 points and "a is an integer greater than 1", fix a = 2 and let Desmos regression solve for b and c.',
+    steps: [
+      'Line 1: Click <strong>+</strong> → <strong>Table</strong> and enter the two given points, e.g. <code>(4, 0)</code> and <code>(-2, 0)</code>.',
+      'Line 2: Fix the constrained constant to its smallest valid value: <code>a = 2</code>.',
+      'Line 3: Run <code>y1 ~ ax1^2 + bx1 + c</code> (press <kbd>→</kbd> after <code>^2</code>). Desmos immediately outputs <code>b</code> and <code>c</code>!',
+      'Line 4: Compute whatever the question asks (like <code>a + b</code>).'
+    ],
+    desmosPreview: [
+      'Table: (4, 0) and (-2, 0)',
+      'a = 2',
+      'y1 ~ ax1^2 + bx1 + c',
+      'a + b'
+    ],
+    desmosExpressions: [
+      {
+        id: 'tbl1',
+        type: 'table',
+        columns: [
+          { latex: 'x_1', values: ['4', '-2'] },
+          { latex: 'y_1', values: ['0', '0'] }
+        ]
+      },
+      { id: 'ex2', latex: 'a=2' },
+      { id: 'ex3', latex: 'y_1 \\sim ax_1^2+bx_1+c' },
+      { id: 'ex4', latex: 'a+b' }
+    ],
+    trap: '<strong>Read "greater than 1" carefully!</strong> Using <code>a = 1</code> will always match a trap answer choice. Always check strict (&gt;) vs inclusive (≥).',
+    quickCheck: {
+      prompt: 'A quadratic \\(f(x) = ax^2 + bx + c\\) passes through \\((4, 0)\\) and \\((-2, 0)\\) with \\(a = 2\\). What is \\(a + b\\)?',
+      answer: '-2',
+      hint: 'Load into Desmos: a = 2, b = -4, so a + b = -2.'
+    }
+  },
+
+  /* ======================= UNIT 4 ======================= */
+  {
+    id: 'l13',
+    unit: 'u4',
+    num: 13,
+    title: 'Mean, Median & List Sliders',
+    method: 'desmos',
+    methodLabel: 'Desmos Superpower',
+    summary: 'Put any dataset into a list L = [...] — even with an unknown slider u — and let Desmos compute mean(L), median(L), and stdev(L) live!',
+    steps: [
+      'Line 1: Type your dataset in square brackets: <code>L = [32, 44, 52, u]</code>.',
+      'Line 2: Add a slider for <code>u</code> and set its bounds (e.g. <code>Step: 1</code>, max <code>69</code> if "each integer is less than 70").',
+      'Line 3: Type <code>mean(L)</code> (and/or <code>median(L)</code>). Slide <code>u</code> until the mean hits the exact condition in the problem!'
+    ],
+    desmosPreview: [
+      'L = [32, 44, 52, u]',
+      'u = 68  (step: 1)',
+      'mean(L)'
+    ],
+    desmosExpressions: [
+      { id: 'ex1', latex: 'L=[32,44,52,u]' },
+      { id: 'ex2', latex: 'u=68', sliderBounds: { min: '0', max: '69', step: '1' } },
+      { id: 'ex3', latex: '\\operatorname{mean}(L)' }
+    ],
+    trap: '<strong>Remember all built-in stats functions:</strong> <code>mean(L)</code>, <code>median(L)</code>, <code>stdev(L)</code>, <code>min(L)</code>, <code>max(L)</code>, and <code>total(L)</code> all work in Bluebook Desmos!',
+    quickCheck: {
+      prompt: 'For \\(L = [32, 44, 52, u]\\) where \\(u\\) is an integer less than \\(70\\), what is the <strong>greatest</strong> possible value of \\(u\\) such that \\(\\text{mean}(L)\\) is an integer?',
+      answer: '68',
+      hint: 'Slide u down from 69 with Step: 1 — at u = 68, mean(L) = 49 (an integer!).'
+    }
+  },
+  {
+    id: 'l14',
+    unit: 'u4',
+    num: 14,
+    title: 'Stacked Percents (c = 100)',
+    method: 'desmos',
+    methodLabel: 'Desmos Winner',
+    summary: 'Never get tangled in chained percent algebra ("a is 400% of b + c, b is 80% of c") — set the last letter to 100 in Desmos.',
+    steps: [
+      'Line 1: Set the final variable in the chain to 100: <code>c = 100</code>.',
+      'Line 2: Translate each percent by dividing by 100: <code>b = 0.80 * c</code>.',
+      'Line 3: Chain the next equation: <code>a = 4 * (b + c)</code> (400% = 4).',
+      'Line 4: "What percent of b is a?" ALWAYS equals <code>(a / b) * 100</code>!'
+    ],
+    desmosPreview: [
+      'c = 100',
+      'b = 0.80 * c',
+      'a = 4 * (b + c)',
+      '(a / b) * 100'
+    ],
+    desmosExpressions: [
+      { id: 'ex1', latex: 'c=100' },
+      { id: 'ex2', latex: 'b=0.80c' },
+      { id: 'ex3', latex: 'a=4(b+c)' },
+      { id: 'ex4', latex: '\\frac{a}{b}\\cdot 100' }
+    ],
+    trap: '<strong>The #1 Percent Trap:</strong> Forgetting <code>* 100</code> at the end! The SAT ALWAYS puts the raw ratio (like <code>9%</code> instead of <code>900%</code>) as a decoy choice.',
+    quickCheck: {
+      prompt: 'If \\(a\\) is \\(400\\%\\) of \\((b + c)\\) and \\(b\\) is \\(80\\%\\) of \\(c\\), what percent of \\(b\\) is \\(a\\)? (Enter the number without the % sign.)',
+      answer: '900',
+      hint: 'With c = 100, b = 80, a = 720. Then (720 / 80) * 100 = 900.'
+    }
+  },
+  {
+    id: 'l15',
+    unit: 'u4',
+    num: 15,
+    title: 'Circles in the xy-Plane',
+    method: 'desmos',
+    methodLabel: 'Desmos Winner',
+    summary: 'Skip completing the square! Type any messy circle equation straight into Desmos to read its center, radius, and tangent lines visually.',
+    steps: [
+      'Type the unfactored circle equation directly: <code>x^2 + y^2 - 6x + 8y = 0</code>.',
+      'Click the <strong>top</strong> and <strong>bottom</strong> (or left and right) edges of the circle.',
+      'The <strong>diameter</strong> is the distance between top and bottom (or left and right). Divide by 2 for the <strong>radius</strong>, and average them for the <strong>center</strong>!'
+    ],
+    desmosPreview: [
+      'x^2 + y^2 - 6x + 8y = 0'
+    ],
+    desmosExpressions: [
+      { id: 'ex1', latex: 'x^2+y^2-6x+8y=0' }
+    ],
+    trap: '<strong>Check points on/inside a circle:</strong> Plot any point <code>(h, k)</code> on Line 2 to instantly see if it sits inside, on, or outside the circle.',
+    quickCheck: {
+      prompt: 'Graph \\(x^2 + y^2 - 6x + 8y = 0\\) in Desmos. What is the <strong>radius</strong> of the circle?',
+      answer: '5',
+      hint: 'Top point is (3, 1) and bottom point is (3, -9). Distance = 10, so radius = 10 / 2 = 5.'
+    }
+  }
+];
