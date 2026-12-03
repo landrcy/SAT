@@ -1021,4 +1021,5 @@
   applyTheme(state.theme);
   initDesmos();
   renderView();
+  window.addEventListener('load', () => renderMath(viewRoot));
 })();
