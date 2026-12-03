@@ -5,11 +5,12 @@
    ========================================================================== */
 
 window.SAT_QUESTION_TOPICS = [
-  { id: 'all', label: 'All (24)' },
+  { id: 'all', label: 'All (28)' },
   { id: 'equations', label: 'Equations & Systems' },
   { id: 'sliders', label: 'Sliders & Constants' },
   { id: 'regression', label: 'Regression (~)' },
   { id: 'stats', label: 'Stats, Percents & Circles' },
+  { id: 'bosses', label: 'Super Hard Bosses' },
   { id: 'geometry', label: 'Advanced Geometry' }
 ];
 
@@ -616,5 +617,97 @@ window.SAT_QUESTIONS = [
     ],
     byHand: '\\(V_B = \\pi (3r)^2 (3h) = 27\\pi r^2 h = 27 V_A = 27(24) = 648\\).',
     trap: 'Multiplying by <code>3</code> (72) or <code>9</code> (216) instead of <code>3^3 = 27</code>! Linear = k, Area = k², Volume = k³.'
+  },
+
+  /* ===================== SUPER HARD BOSSES (Q20-Q22) ===================== */
+  {
+    id: 'q25',
+    topic: 'bosses',
+    difficulty: 'Super Hard',
+    type: 'frq',
+    method: 'desmos',
+    methodLabel: 'Super Hard M2 Boss',
+    stem: 'In the \\(xy\\)-plane, the parabola \\(y = x^2 - 10x + k\\) and the line \\(y = 4x - 20\\) intersect at <strong>exactly one point</strong>, where \\(k\\) is a constant. What is the value of \\(k\\)?',
+    acceptedAnswers: ['29'],
+    desmosSteps: [
+      'Line 1: Type <code>y = x^2 - 10x + k</code> and add slider <code>k</code> (bounds <code>0</code> to <code>40</code>, <strong>Step: 1</strong>).',
+      'Line 2: Type <code>y = 4x - 20</code>.',
+      'Slide <code>k</code> until the line kisses the parabola at exactly one dot <code>(7, 8)</code> → <strong>k = 29</strong>!'
+    ],
+    desmosExpressions: [
+      { id: 'q25a', latex: 'y=x^2-10x+k' },
+      { id: 'q25b', latex: 'y=4x-20' },
+      { id: 'q25c', latex: 'k=29', sliderBounds: { min: '0', max: '40', step: '1' } }
+    ],
+    byHand: 'Set equal: \\(x^2 - 14x + (k + 20) = 0\\). Discriminant \\((-14)^2 - 4(k + 20) = 0 \\implies 196 - 4k - 80 = 0 \\implies 4k = 116 \\implies k = 29\\).',
+    trap: 'Make sure you zoom out enough to see the intersection around <code>(7, 8)</code> when sliding <code>k</code>!'
+  },
+  {
+    id: 'q26',
+    topic: 'bosses',
+    difficulty: 'Super Hard',
+    type: 'frq',
+    method: 'both',
+    methodLabel: 'Super Hard M2 Boss',
+    stem: 'The system of equations \\(4x - 6y = 15\\) and \\(ax + by = 45\\) has <strong>infinitely many solutions</strong>, where \\(a\\) and \\(b\\) are constants. What is the value of \\(a - b\\)?',
+    acceptedAnswers: ['30'],
+    desmosSteps: [
+      'Scale factor from 15 to 45 is <code>45 / 15 = 3</code> → so <code>a = 4 * 3 = 12</code> and <code>b = -6 * 3 = -18</code>.',
+      'Graph <code>4x - 6y = 15</code> and <code>12x - 18y = 45</code> in Desmos to confirm they overlap 100%.',
+      'Compute <code>12 - (-18)</code> in Desmos → <strong>30</strong>!'
+    ],
+    desmosExpressions: [
+      { id: 'q26a', latex: '4x-6y=15' },
+      { id: 'q26b', latex: 'a=12' },
+      { id: 'q26c', latex: 'b=-18' },
+      { id: 'q26d', latex: 'ax+by=45' },
+      { id: 'q26e', latex: 'a-b' }
+    ],
+    byHand: 'Multiply the first equation by 3: \\(12x - 18y = 45 \\implies a = 12, b = -18\\). Then \\(a - b = 12 - (-18) = 30\\).',
+    trap: 'Entering <code>-6</code> because of a double-negative slip on <code>12 - (-18)</code>! Always let Desmos do <code>a - b</code>.'
+  },
+  {
+    id: 'q27',
+    topic: 'bosses',
+    difficulty: 'Super Hard',
+    type: 'frq',
+    method: 'desmos',
+    methodLabel: 'Super Hard M2 Boss',
+    stem: 'The function \\(f\\) is defined by \\(f(x) = -2(x - 5)^2 + 12\\), and the function \\(g\\) is defined by \\(g(x) = f(x + 7) - 4\\). What is the <strong>x-coordinate of the vertex</strong> of the graph of \\(y = g(x)\\)?',
+    acceptedAnswers: ['-2'],
+    desmosSteps: [
+      'Line 1: Type <code>f(x) = -2(x - 5)^2 + 12</code>.',
+      'Line 2: Type <code>g(x) = f(x + 7) - 4</code>.',
+      'Click the top vertex dot of <code>g(x)</code>: <code>(-2, 8)</code> → x-coordinate is <strong>-2</strong>!'
+    ],
+    desmosExpressions: [
+      { id: 'q27a', latex: 'f(x)=-2(x-5)^2+12' },
+      { id: 'q27b', latex: 'g(x)=f(x+7)-4' }
+    ],
+    byHand: '\\(g(x) = -2((x + 7) - 5)^2 + 12 - 4 = -2(x + 2)^2 + 8\\), so the vertex is \\((-2, 8)\\) and the x-coordinate is \\(-2\\).',
+    trap: 'Entering <code>12</code> by shifting right instead of left, or entering <code>8</code> (the y-coordinate of the vertex)!'
+  },
+  {
+    id: 'q28',
+    topic: 'bosses',
+    difficulty: 'Super Hard',
+    type: 'frq',
+    method: 'desmos',
+    methodLabel: 'Super Hard M2 Boss',
+    stem: 'The equation \\(\\dfrac{11x - 1}{(x - 2)(x + 1)} = \\dfrac{a}{x - 2} + \\dfrac{b}{x + 1}\\) is true for all \\(x \\ne 2, -1\\), where \\(a\\) and \\(b\\) are constants. What is the value of \\(ab\\)?',
+    acceptedAnswers: ['28'],
+    desmosSteps: [
+      'Line 1: Type <code>x1 = [3, 4, 5, 6]</code> (avoiding <code>2</code> and <code>-1</code> so denominators never hit 0!).',
+      'Line 2: Type <code>(11x1 - 1)/((x1 - 2)(x1 + 1)) ~ a/(x1 - 2) + b/(x1 + 1)</code>.',
+      'Desmos immediately outputs <code>a = 7</code> and <code>b = 4</code>. Line 3: <code>a * b</code> → <strong>28</strong>!'
+    ],
+    desmosExpressions: [
+      { id: 'q28a', latex: 'x_1=[3,4,5,6]' },
+      { id: 'q28b', latex: '\\frac{11x_1-1}{(x_1-2)(x_1+1)}\\sim \\frac{a}{x_1-2}+\\frac{b}{x_1+1}' },
+      { id: 'q28c', latex: 'a\\cdot b' }
+    ],
+    byHand: 'Multiply both sides by \\((x - 2)(x + 1)\\): \\(11x - 1 = a(x + 1) + b(x - 2)\\). Plug \\(x = 2 \\implies 21 = 3a \\implies a = 7\\); plug \\(x = -1 \\implies -12 = -3b \\implies b = 4\\). Product \\(ab = 28\\).',
+    trap: 'Putting <code>2</code> or <code>-1</code> inside <code>x1</code> causes a divide-by-zero error — always pick clean numbers that avoid the excluded values!'
   }
 ];
+

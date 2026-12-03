@@ -311,6 +311,17 @@
           <h2 class="lesson-heading">${lesson.title}</h2>
           <p class="lesson-summary">${lesson.summary}</p>
 
+          ${lesson.workedExample ? `
+            <div class="example-box">
+              <div class="example-box-header">
+                <span class="badge ${lesson.unit === 'u5' ? 'badge-both' : 'badge-hand'}">${lesson.workedExample.tag}</span>
+                <span class="example-answer">Answer: <strong>${lesson.workedExample.answer}</strong></span>
+              </div>
+              <p class="example-prompt">${lesson.workedExample.prompt}</p>
+              <div class="example-walkthrough">${lesson.workedExample.walkthrough}</div>
+            </div>
+          ` : ''}
+
           <div class="section-label">Step-by-Step Desmos Move</div>
           <ol class="steps-list">
             ${lesson.steps.map((s, idx) => `
@@ -477,7 +488,7 @@
       <article class="card">
         <div class="card-meta">
           <span class="badge badge-neutral">Question ${qIdx + 1} of ${filtered.length}</span>
-          <span class="badge ${q.difficulty === 'Hard' ? 'badge-both' : 'badge-neutral'}">${q.difficulty}</span>
+          <span class="badge ${q.difficulty !== 'Medium' ? 'badge-both' : 'badge-neutral'}">${q.difficulty}</span>
           <span class="badge badge-neutral">${q.type === 'frq' ? 'Free Response' : 'Multiple Choice'}</span>
           ${isSolved ? '<span class="badge badge-desmos">✓ Solved</span>' : ''}
         </div>

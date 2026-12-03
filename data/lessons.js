@@ -1,14 +1,15 @@
 /* ==========================================================================
-   SAT Desmos Crash Course — 15 Lessons across 4 Mastery Units
-   Every lesson includes exact Desmos keystrokes, live Desmos API expressions,
-   gotcha warnings, and an interactive Quick Check.
+   SAT Desmos Crash Course — 19 Lessons across 5 Mastery Units
+   Every lesson includes a full Worked SAT Example, exact Desmos keystrokes,
+   live Desmos API expressions, trap warnings, and an interactive Quick Check.
    ========================================================================== */
 
 window.SAT_UNITS = [
   { id: 'u1', label: 'Unit 1: Foundations & Gotchas' },
   { id: 'u2', label: 'Unit 2: Quadratics & Sliders' },
   { id: 'u3', label: 'Unit 3: Regression (~) Superpower' },
-  { id: 'u4', label: 'Unit 4: Stats, Percents & Circles' }
+  { id: 'u4', label: 'Unit 4: Stats, Percents & Circles' },
+  { id: 'u5', label: 'Unit 5: Super Hard M2 Bosses' }
 ];
 
 window.SAT_LESSONS = [
@@ -21,6 +22,12 @@ window.SAT_LESSONS = [
     method: 'desmos',
     methodLabel: 'Desmos Winner',
     summary: 'Solve any nasty single-variable equation in 5 seconds without doing algebra — Desmos draws a vertical line right on the answer.',
+    workedExample: {
+      tag: 'Worked SAT Example',
+      prompt: 'If \\(\\dfrac{3x - 5}{4} = x - 3\\), what is the value of \\(x\\)?',
+      answer: 'x = 7',
+      walkthrough: 'Type <code>(3x - 5)/4 = x - 3</code> straight into Desmos — a vertical line appears at <strong>x = 7</strong>. Click it to confirm!'
+    },
     steps: [
       'Type the entire equation into Line 1 using <code>x</code> (even if the problem uses <code>t</code>, <code>n</code>, or <code>w</code> — always swap the unknown to <code>x</code>).',
       'Desmos draws a vertical line at every real solution. Click the vertical line to read the exact x-coordinate.',
@@ -34,9 +41,9 @@ window.SAT_LESSONS = [
     ],
     trap: '<strong>Watch out:</strong> If a square-root or fraction equation has an extraneous solution, Desmos automatically hides fake solutions — every vertical line it draws is a real, valid solution.',
     quickCheck: {
-      prompt: 'Load or type \\(\\frac{3x - 5}{4} = x - 3\\) into Desmos. What is the value of \\(x\\)?',
-      answer: '7',
-      hint: 'Click the vertical line on the x-axis to see its x-coordinate.'
+      prompt: 'Use Desmos to solve \\(\\dfrac{5x + 1}{2} = 3x - 4\\). What is the value of \\(x\\)?',
+      answer: '9',
+      hint: 'Type (5x + 1)/2 = 3x - 4 into Desmos and click the vertical line at x = 9.'
     }
   },
   {
@@ -47,6 +54,12 @@ window.SAT_LESSONS = [
     method: 'desmos',
     methodLabel: 'Desmos Winner',
     summary: 'Never do elimination or substitution by hand on a 2-variable system — graph both equations and click the gray intersection dot.',
+    workedExample: {
+      tag: 'Worked SAT Example',
+      prompt: 'The system \\(2x + y = 17\\) and \\(3x - y = 8\\) has solution \\((x, y)\\). What is the value of \\(x + y\\)?',
+      answer: '12',
+      walkthrough: 'Graph both lines as written. Click the intersection dot <code>(5, 7)</code>, then add <code>5 + 7 = 12</code>.'
+    },
     steps: [
       'Type Equation 1 on Line 1 and Equation 2 on Line 2 exactly as written (you do <em>not</em> need to isolate <code>y</code> first!).',
       'Click the gray dot where the two lines cross. The point <code>(x, y)</code> gives both variables at once.',
@@ -64,7 +77,7 @@ window.SAT_LESSONS = [
     quickCheck: {
       prompt: 'Graph \\(2x + y = 17\\) and \\(3x - y = 8\\) in Desmos. What is the value of \\(x + y\\)?',
       answer: '12',
-      hint: 'They intersect at (5, 7), so x + y = 5 + 7.'
+      hint: 'They intersect at (5, 7), so x + y = 5 + 7 = 12.'
     }
   },
   {
@@ -75,6 +88,12 @@ window.SAT_LESSONS = [
     method: 'desmos',
     methodLabel: 'Desmos Winner',
     summary: 'Graph both inequalities and plot the answer-choice points directly — the right answer sits inside the double-shaded region.',
+    workedExample: {
+      tag: 'Worked SAT Example',
+      prompt: 'Is the point \\((2, 5)\\) a solution to the system \\(y > 2x - 1\\) and \\(y \\le -x + 8\\)?',
+      answer: 'Yes — inside double-shaded region',
+      walkthrough: 'Graph both inequalities and type <code>(2, 5)</code> on Line 3. The dot lands cleanly inside the overlapping shaded area!'
+    },
     steps: [
       'Type both inequalities on Lines 1 and 2. For ≤ or ≥, just type <code>&lt;=</code> or <code>&gt;=</code> on your keyboard.',
       'Notice the boundary line: <strong>dashed</strong> means &lt; or &gt; (points on the line do <em>not</em> count); <strong>solid</strong> means ≤ or ≥ (points on the line <em>do</em> count).',
@@ -105,9 +124,15 @@ window.SAT_LESSONS = [
     method: 'desmos',
     methodLabel: 'Must Know',
     summary: 'Seven tiny Desmos quirks that trip up 90% of students on test day — learn them once and never get burned.',
+    workedExample: {
+      tag: 'Worked SAT Example',
+      prompt: 'Evaluate \\(\\sin(30^\\circ)\\) and \\(\\sqrt{16} + 5\\) in Desmos without falling for the RAD mode or square-root cursor traps.',
+      answer: '0.5 and 9',
+      walkthrough: 'Switch to <strong>DEG</strong> mode so <code>sin(30) = 0.5</code> (not -0.988!). For <code>sqrt(16) + 5</code>, press <kbd>→</kbd> after 16 so <code>+ 5</code> stays outside the root.'
+    },
     steps: [
       '<strong>Never use <code>r</code> as a slider!</strong> Desmos treats <code>r</code> as polar coordinates (a circle). Always use <code>a</code>, <code>b</code>, or <code>k</code> instead. Also avoid <code>e</code> and <code>i</code>.',
-      '<strong>Press <kbd>→</kbd> to escape</strong> fractions, exponents, and square roots. Example: typing <code>sqrt(9) + 2</code> without pressing <kbd>→</kbd> puts <code>+ 2</code> inside the root!',
+      '<strong>Press <kbd>→</kbd> to escape</strong> fractions, exponents, and square roots. Example: typing <code>sqrt(16) + 5</code> without pressing <kbd>→</kbd> puts <code>+ 5</code> inside the root!',
       '<strong>Check DEG vs RAD:</strong> Click the wrench icon (or our <code>DEG</code> button above). SAT trig problems in degrees need <strong>Degrees</strong>; radians (like <code>π/3</code>) need <strong>Radians</strong>.',
       '<strong>Swap variables to <code>x</code> and <code>y</code>:</strong> If an equation uses <code>t</code> and <code>h</code>, type <code>x</code> and <code>y</code> so Desmos graphs it immediately.'
     ],
@@ -136,6 +161,12 @@ window.SAT_LESSONS = [
     method: 'desmos',
     methodLabel: 'Desmos Winner',
     summary: 'Read the vertex, minimum/maximum value, x-intercepts, and y-intercept straight off gray clickable dots.',
+    workedExample: {
+      tag: 'Worked SAT Example',
+      prompt: 'What is the <strong>minimum value</strong> of the function \\(f(x) = 2x^2 - 12x + 25\\)?',
+      answer: '7',
+      walkthrough: 'Graph <code>f(x) = 2x^2 - 12x + 25</code> and click the bottom vertex dot <code>(3, 7)</code>. The minimum value is the <strong>y-coordinate: 7</strong>.'
+    },
     steps: [
       'Type the quadratic directly: <code>f(x) = 2x^2 - 12x + 25</code> (remember <kbd>→</kbd> after <code>^2</code>).',
       'Click the parabola — Desmos highlights the <strong>vertex</strong>, <strong>x-intercepts</strong>, and <strong>y-intercept</strong> as clickable gray dots.',
@@ -162,6 +193,12 @@ window.SAT_LESSONS = [
     method: 'desmos',
     methodLabel: 'Desmos Winner',
     summary: 'Destroy "no real solutions" and "least integer k" quadratic problems in 10 seconds with the 1-line slider trick.',
+    workedExample: {
+      tag: 'Worked SAT Example',
+      prompt: 'In \\(kx^2 - 12x + 10 = 0\\), \\(k\\) is a positive integer. If the equation has <strong>no real solutions</strong>, what is the <strong>least</strong> possible value of \\(k\\)?',
+      answer: 'k = 4',
+      walkthrough: 'Type <code>kx^2 - 12x + 10 = 0</code>, add slider <code>k</code> with <code>step: 1</code>. At <code>k = 3</code> two vertical lines appear; at <strong>k = 4</strong> they vanish completely!'
+    },
     steps: [
       'Type the equation directly on Line 1: <code>kx^2 - 12x + 10 = 0</code> (press <kbd>→</kbd> after <code>^2</code>).',
       'Click <strong>all</strong> to add a slider for <code>k</code>. Click the slider bounds and set <strong>Step: 1</strong> if the problem says <em>integer</em>.',
@@ -189,7 +226,13 @@ window.SAT_LESSONS = [
     title: 'Function Shifts & Zeros',
     method: 'desmos',
     methodLabel: 'Desmos Winner',
-    summary: 'Solve tricky shifted-zero questions like g(7 − w) = 0 in two lines — without ever double-counting a squared root!',
+    summary: 'Solve tricky shifted-zero questions like g(6 − w) = 0 in two lines — without ever double-counting a squared root!',
+    workedExample: {
+      tag: 'Worked SAT Example',
+      prompt: 'The function \\(g\\) is defined by \\(g(x) = x(x - 4)(x + 5)^2\\). The value of \\(g(6 - w)\\) is \\(0\\). What is the sum of all possible values of \\(w\\)?',
+      answer: '19',
+      walkthrough: 'Define <code>g(x)</code> on Line 1, then graph <code>y = g(6 - x)</code> on Line 2. Click the three x-intercepts: <code>2</code>, <code>6</code>, and <code>11</code> → <code>2 + 6 + 11 = 19</code>.'
+    },
     steps: [
       'Line 1: Define the given function: <code>g(x) = x(x - 4)(x + 5)^2</code>.',
       'Line 2: Graph the shifted version by replacing <code>w</code> with <code>x</code>: <code>y = g(6 - x)</code>.',
@@ -218,6 +261,12 @@ window.SAT_LESSONS = [
     method: 'both',
     methodLabel: 'Desmos or Hand',
     summary: 'Test "which expression is equivalent to..." by graphing the original and seeing which choice overlaps 100% — or plugging in a = 2.',
+    workedExample: {
+      tag: 'Worked SAT Example',
+      prompt: 'For \\(a > 0\\), which expression is equivalent to \\(\\dfrac{6a^2 + 12a}{3a}\\)? (A) \\(2a + 4\\) &nbsp; (B) \\(2a + 12\\) &nbsp; (C) \\(3a + 4\\)',
+      answer: '(A) 2a + 4',
+      walkthrough: 'Set <code>a = 2</code> on Line 1. The original equals <strong>8</strong>. Choice A (<code>2a + 4</code>) also equals <strong>8</strong>, while B gives 16 and C gives 10.'
+    },
     steps: [
       '<strong>1-variable expressions:</strong> Graph <code>y = (original expression)</code>, then graph the answer choices. The correct choice overlaps the original curve completely!',
       '<strong>Multi-variable expressions:</strong> Assign simple non-trivial numbers like <code>a = 2</code>, <code>b = 3</code> (avoid 0 and 1!) and type the original + each choice — the matching decimal wins.',
@@ -248,6 +297,12 @@ window.SAT_LESSONS = [
     method: 'desmos',
     methodLabel: 'Desmos Superpower',
     summary: 'Given 2+ points from a linear, quadratic, or exponential function, let Desmos regression (~) spit out the exact equation in 10 seconds.',
+    workedExample: {
+      tag: 'Worked SAT Example',
+      prompt: 'A linear function \\(f\\) passes through \\((2, 11)\\) and \\((6, 27)\\). What is the y-intercept of \\(y = f(x)\\)?',
+      answer: '(0, 3)',
+      walkthrough: 'Put <code>(2, 11)</code> and <code>(6, 27)</code> in a Desmos table, then type <code>y1 ~ mx1 + b</code>. Desmos instantly outputs <code>m = 4</code> and <strong>b = 3</strong>.'
+    },
     steps: [
       'Click <strong>+</strong> (top-left) → <strong>Table</strong> (shortcut: <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>T</kbd>). Enter the given points in <code>x1</code> and <code>y1</code>.',
       'On Line 2, type your model using <code>~</code> (Shift + key left of 1):<br>• Linear: <code>y1 ~ mx1 + b</code><br>• Quadratic: <code>y1 ~ ax1^2 + bx1 + c</code><br>• Exponential: <code>y1 ~ ab^x1</code>',
@@ -283,6 +338,12 @@ window.SAT_LESSONS = [
     method: 'desmos',
     methodLabel: 'Hard M2 Destroyer',
     summary: 'Destroy Hard Module 2 table problems like g(x) = f(x)/(x + 2) where f is linear — plug mx1 + b straight into the fraction!',
+    workedExample: {
+      tag: 'Worked SAT Example',
+      prompt: 'A table gives points \\((-4, 0)\\), \\((1, 5)\\), and \\((4, 4)\\) for \\(g(x) = \\dfrac{f(x)}{x + 2}\\), where \\(f\\) is a linear function. What is the y-intercept of \\(y = f(x)\\)?',
+      answer: '(0, 12)',
+      walkthrough: 'Put the 3 points in a table and type <code>y1 ~ (mx1 + b)/(x1 + 2)</code>. Desmos outputs <code>m = 3</code> and <strong>b = 12</strong>!'
+    },
     steps: [
       'Enter the given table of <code>(x, g(x))</code> values into a Desmos table (<code>x1</code> and <code>y1</code>).',
       'Since the problem says <strong>f is a linear function</strong>, replace <code>f(x)</code> with <code>mx1 + b</code> right inside the given fraction.',
@@ -318,6 +379,12 @@ window.SAT_LESSONS = [
     method: 'desmos',
     methodLabel: 'Hard M2 Destroyer',
     summary: 'When two expressions with unknown constants (a, b, c) are equal for ALL values of x, give Desmos a list x1 = [2, 3, 5, 7] and run LHS ~ RHS!',
+    workedExample: {
+      tag: 'Worked SAT Example',
+      prompt: 'The equation \\((ax + 4)(2x - b) = 6x^2 + cx - 20\\) is true for all values of \\(x\\). What is the value of \\(c\\)?',
+      answer: '-7',
+      walkthrough: 'Set <code>x1 = [2, 3, 5, 7]</code> on Line 1, then run <code>(ax1 + 4)(2x1 - b) ~ 6x1^2 + cx1 - 20</code>. Desmos solves all 3 constants at once: <code>a = 3, b = 5, c = -7</code>!'
+    },
     steps: [
       'Line 1: Create a quick list of test values for <code>x1</code> (use at least as many numbers as unknown constants): <code>x1 = [2, 3, 5, 7]</code>.',
       'Line 2: Type the entire equation, replacing every <code>x</code> with <code>x1</code> and replacing <code>=</code> with <code>~</code>.',
@@ -346,6 +413,12 @@ window.SAT_LESSONS = [
     method: 'both',
     methodLabel: 'Desmos or Hand',
     summary: 'When a quadratic passes through 2 points and "a is an integer greater than 1", fix a = 2 and let Desmos regression solve for b and c.',
+    workedExample: {
+      tag: 'Worked SAT Example',
+      prompt: 'The graph of \\(f(x) = ax^2 + bx + c\\) passes through \\((4, 0)\\) and \\((-2, 0)\\). If \\(a\\) is an integer greater than \\(1\\), what could be the value of \\(a + b\\)?',
+      answer: '-2 (when a = 2)',
+      walkthrough: 'Enter <code>(4, 0)</code> and <code>(-2, 0)</code> in a table, set <code>a = 2</code>, run <code>y1 ~ ax1^2 + bx1 + c</code> → Desmos gives <code>b = -4</code>, so <code>a + b = -2</code>.'
+    },
     steps: [
       'Line 1: Click <strong>+</strong> → <strong>Table</strong> and enter the two given points, e.g. <code>(4, 0)</code> and <code>(-2, 0)</code>.',
       'Line 2: Fix the constrained constant to its smallest valid value: <code>a = 2</code>.',
@@ -388,6 +461,12 @@ window.SAT_LESSONS = [
     method: 'desmos',
     methodLabel: 'Desmos Superpower',
     summary: 'Put any dataset into a list L = [...] — even with an unknown slider u — and let Desmos compute mean(L), median(L), and stdev(L) live!',
+    workedExample: {
+      tag: 'Worked SAT Example',
+      prompt: 'A data set has four integers: \\(32, 44, 52\\), and \\(u\\), where \\(u < 70\\). What is the greatest integer \\(u\\) such that the mean of the data set is an integer?',
+      answer: 'u = 68',
+      walkthrough: 'Type <code>L = [32, 44, 52, u]</code>, add slider <code>u</code> (step 1, max 69), and type <code>mean(L)</code>. Step down from 69: at <strong>u = 68</strong>, <code>mean(L) = 49</code>!'
+    },
     steps: [
       'Line 1: Type your dataset in square brackets: <code>L = [32, 44, 52, u]</code>.',
       'Line 2: Add a slider for <code>u</code> and set its bounds (e.g. <code>Step: 1</code>, max <code>69</code> if "each integer is less than 70").',
@@ -418,6 +497,12 @@ window.SAT_LESSONS = [
     method: 'desmos',
     methodLabel: 'Desmos Winner',
     summary: 'Never get tangled in chained percent algebra ("a is 400% of b + c, b is 80% of c") — set the last letter to 100 in Desmos.',
+    workedExample: {
+      tag: 'Worked SAT Example',
+      prompt: 'The positive number \\(a\\) is \\(400\\%\\) of \\(b + c\\), and \\(b\\) is \\(80\\%\\) of \\(c\\). What percent of \\(b\\) is \\(a\\)?',
+      answer: '900%',
+      walkthrough: 'Set <code>c = 100</code>, <code>b = 0.80c = 80</code>, <code>a = 4(b + c) = 720</code>. Then <code>(a / b) * 100 = 900%</code>!'
+    },
     steps: [
       'Line 1: Set the final variable in the chain to 100: <code>c = 100</code>.',
       'Line 2: Translate each percent by dividing by 100: <code>b = 0.80 * c</code>.',
@@ -451,6 +536,12 @@ window.SAT_LESSONS = [
     method: 'desmos',
     methodLabel: 'Desmos Winner',
     summary: 'Skip completing the square! Type any messy circle equation straight into Desmos to read its center, radius, and tangent lines visually.',
+    workedExample: {
+      tag: 'Worked SAT Example',
+      prompt: 'A circle in the \\(xy\\)-plane has equation \\(x^2 + y^2 - 6x + 8y = 0\\). What is the length of its radius?',
+      answer: '5',
+      walkthrough: 'Graph the equation directly. Click the top dot <code>(3, 1)</code> and bottom dot <code>(3, -9)</code> → diameter is <code>10</code> → radius = <strong>5</strong>!'
+    },
     steps: [
       'Type the unfactored circle equation directly: <code>x^2 + y^2 - 6x + 8y = 0</code>.',
       'Click the <strong>top</strong> and <strong>bottom</strong> (or left and right) edges of the circle.',
@@ -467,6 +558,154 @@ window.SAT_LESSONS = [
       prompt: 'Graph \\(x^2 + y^2 - 6x + 8y = 0\\) in Desmos. What is the <strong>radius</strong> of the circle?',
       answer: '5',
       hint: 'Top point is (3, 1) and bottom point is (3, -9). Distance = 10, so radius = 10 / 2 = 5.'
+    }
+  },
+
+  /* ======================= UNIT 5: SUPER HARD M2 BOSSES ======================= */
+  {
+    id: 'l16',
+    unit: 'u5',
+    num: 16,
+    title: 'Parabola + Line Tangency (1 Solution)',
+    method: 'desmos',
+    methodLabel: 'Super Hard M2 Boss',
+    summary: 'When a parabola and a line intersect at "exactly one point" with an unknown constant c, graph both and slide c until the line kisses the curve!',
+    workedExample: {
+      tag: 'Super Hard SAT Example (Q21/Q22)',
+      prompt: 'The system \\(y = x^2 - 6x + c\\) and \\(y = 2x - 9\\) has <strong>exactly one real solution</strong>, where \\(c\\) is a constant. What is the value of \\(c\\)?',
+      answer: 'c = 7',
+      walkthrough: 'Graph both equations, add slider <code>c</code> (step 1), and slide until the parabola just kisses the line at a single dot <code>(4, -1)</code> → <strong>c = 7</strong>!'
+    },
+    steps: [
+      'Line 1: Type the parabola: <code>y = x^2 - 6x + c</code> and add slider <code>c</code> (set <strong>Step: 1</strong> if integer, or leave smooth if decimal).',
+      'Line 2: Type the line: <code>y = 2x - 9</code>.',
+      'Slide <code>c</code> until the two intersection dots merge into <strong>one single tangent point</strong> (zoom in if needed to confirm!).'
+    ],
+    desmosPreview: [
+      'y = x^2 - 6x + c',
+      'y = 2x - 9',
+      'c = 7  (step: 1)'
+    ],
+    desmosExpressions: [
+      { id: 'ex1', latex: 'y=x^2-6x+c' },
+      { id: 'ex2', latex: 'y=2x-9' },
+      { id: 'ex3', latex: 'c=7', sliderBounds: { min: '-5', max: '15', step: '1' } }
+    ],
+    trap: '<strong>Bonus trick:</strong> If the answer isn\'t a nice integer, type the combined equation <code>x^2 - 6x + c = 2x - 9</code> and use the discriminant by hand (<code>b^2 - 4ac = 0</code>) as a 10-second exact check.',
+    quickCheck: {
+      prompt: 'The system \\(y = x^2 + 4x + k\\) and \\(y = 6x + 3\\) intersects at <strong>exactly one point</strong>. Slide \\(k\\) in Desmos to find \\(k\\).',
+      answer: '4',
+      hint: 'Graph y = x^2 + 4x + k and y = 6x + 3. At k = 4, they touch at exactly one point (1, 9)!'
+    }
+  },
+  {
+    id: 'l17',
+    unit: 'u5',
+    num: 17,
+    title: 'Infinite Solutions (2 Constants a & b)',
+    method: 'both',
+    methodLabel: 'Super Hard M2 Boss',
+    summary: 'For infinitely many solutions, both equations must be the EXACT same line — scale the constant term, then verify visually in Desmos.',
+    workedExample: {
+      tag: 'Super Hard SAT Example (Q20/Q21)',
+      prompt: 'The system \\(3x - 5y = 12\\) and \\(ax + by = 36\\) has <strong>infinitely many solutions</strong>. What is the value of \\(a - b\\)?',
+      answer: '24',
+      walkthrough: 'To turn <code>12</code> into <code>36</code>, multiply the whole first equation by <strong>3</strong>: <code>9x - 15y = 36</code>. So <code>a = 9, b = -15</code> → <code>a - b = 9 - (-15) = 24</code>. Confirm in Desmos that the two lines overlap 100%!'
+    },
+    steps: [
+      'Line up both equations in standard form: <code>3x - 5y = 12</code> and <code>ax + by = 36</code>.',
+      'Find the multiplier from the known right-hand sides: <code>36 / 12 = 3</code>. Multiply every coefficient by 3 to get <code>a = 9</code> and <code>b = -15</code>.',
+      '<strong>Desmos 3-second double-check:</strong> Graph both equations with your values of <code>a</code> and <code>b</code> — the second line should completely cover the first line! Then compute <code>a - b</code> in Desmos so you never botch a double negative.'
+    ],
+    desmosPreview: [
+      '3x - 5y = 12',
+      'a = 9',
+      'b = -15',
+      'ax + by = 36',
+      'a - b'
+    ],
+    desmosExpressions: [
+      { id: 'ex1', latex: '3x-5y=12' },
+      { id: 'ex2', latex: 'a=9' },
+      { id: 'ex3', latex: 'b=-15' },
+      { id: 'ex4', latex: 'ax+by=36' },
+      { id: 'ex5', latex: 'a-b' }
+    ],
+    trap: '<strong>Double-negative trap!</strong> Computing <code>a - b</code> by hand when <code>b = -15</code> is where half of 750+ scorers slip. Always type <code>a - b</code> into Desmos.',
+    quickCheck: {
+      prompt: 'The system \\(2x + 7y = 10\\) and \\(ax + by = 25\\) has <strong>infinitely many solutions</strong>. What is the value of \\(a + b\\)?',
+      answer: '22.5',
+      hint: 'Scale factor is 25 / 10 = 2.5, so a = 5 and b = 17.5 → a + b = 22.5.'
+    }
+  },
+  {
+    id: 'l18',
+    unit: 'u5',
+    num: 18,
+    title: 'Function Translations & Vertex Shifts',
+    method: 'desmos',
+    methodLabel: 'Super Hard M2 Boss',
+    summary: 'Never guess whether f(x + 4) shifts left or right! Define f(x) on Line 1, type g(x) = f(x + 4) - 11 on Line 2, and click the new vertex.',
+    workedExample: {
+      tag: 'Super Hard SAT Example (Q21)',
+      prompt: 'If \\(f(x) = 2(x - 3)^2 + 5\\) and \\(g(x) = f(x + 4) - 11\\), what is the <strong>x-coordinate of the vertex</strong> of \\(y = g(x)\\)?',
+      answer: '-1',
+      walkthrough: 'Type <code>f(x) = 2(x - 3)^2 + 5</code> on Line 1 and <code>g(x) = f(x + 4) - 11</code> on Line 2. Click the vertex of <code>g(x)</code>: <code>(-1, -6)</code> → x-coordinate is <strong>-1</strong>!'
+    },
+    steps: [
+      'Line 1: Type the original function exactly as written: <code>f(x) = 2(x - 3)^2 + 5</code>.',
+      'Line 2: Type the translated function literally using <code>f(...)</code>: <code>g(x) = f(x + 4) - 11</code>.',
+      'Click the vertex (or x-intercept / y-intercept) of <code>g(x)</code> right off the graph — zero mental sign-flipping!'
+    ],
+    desmosPreview: [
+      'f(x) = 2(x - 3)^2 + 5',
+      'g(x) = f(x + 4) - 11'
+    ],
+    desmosExpressions: [
+      { id: 'ex1', latex: 'f(x)=2(x-3)^2+5' },
+      { id: 'ex2', latex: 'g(x)=f(x+4)-11' }
+    ],
+    trap: '<strong>Why this beats algebra:</strong> Under time pressure, <code>f(x + 4)</code> shifting <em>left</em> by 4 tricks tons of students into adding 4 instead of subtracting 4. Desmos can\'t get the direction wrong.',
+    quickCheck: {
+      prompt: 'If \\(f(x) = 3(x + 2)^2 - 4\\) and \\(g(x) = f(x - 5) + 9\\), what is the <strong>minimum value</strong> of \\(g(x)\\)?',
+      answer: '5',
+      hint: 'Graph f(x) and g(x) = f(x - 5) + 9 in Desmos and click the bottom vertex of g(x): (3, 5).'
+    }
+  },
+  {
+    id: 'l19',
+    unit: 'u5',
+    num: 19,
+    title: 'Partial Fractions & Rational Constants (~)',
+    method: 'desmos',
+    methodLabel: 'Super Hard M2 Boss',
+    summary: 'Solve brutal Q22 rational-identity / partial-fraction questions in 8 seconds using the list tilde trick — zero common denominators needed!',
+    workedExample: {
+      tag: 'Super Hard SAT Example (Q22 Boss)',
+      prompt: 'The equation \\(\\dfrac{10x + 2}{(x - 1)(x + 3)} = \\dfrac{a}{x - 1} + \\dfrac{b}{x + 3}\\) is true for all \\(x \\ne 1, -3\\). What is the value of \\(a + b\\)?',
+      answer: '10',
+      walkthrough: 'Set <code>x1 = [2, 4, 5, 6]</code> (avoiding 1 and -3!), then type <code>(10x1 + 2)/((x1 - 1)(x1 + 3)) ~ a/(x1 - 1) + b/(x1 + 3)</code>. Desmos outputs <code>a = 3, b = 7</code> → <strong>a + b = 10</strong>!'
+    },
+    steps: [
+      'Line 1: Create a list <code>x1 = [2, 4, 5, 6]</code> — make sure none of your numbers make any denominator equal to 0!',
+      'Line 2: Type the whole identity, replacing <code>x</code> with <code>x1</code> and <code>=</code> with <code>~</code>.',
+      'Line 3: Type whatever expression the question asks for (like <code>a + b</code> or <code>a * b</code>) — Desmos computes it straight from the regression parameters!'
+    ],
+    desmosPreview: [
+      'x1 = [2, 4, 5, 6]',
+      '(10x1 + 2)/((x1 - 1)(x1 + 3)) ~ a/(x1 - 1) + b/(x1 + 3)',
+      'a + b'
+    ],
+    desmosExpressions: [
+      { id: 'ex1', latex: 'x_1=[2,4,5,6]' },
+      { id: 'ex2', latex: '\\frac{10x_1+2}{(x_1-1)(x_1+3)}\\sim \\frac{a}{x_1-1}+\\frac{b}{x_1+3}' },
+      { id: 'ex3', latex: 'a+b' }
+    ],
+    trap: '<strong>Avoid denominator zeros!</strong> If a denominator is <code>(x - 1)</code>, never include <code>1</code> in your <code>x1</code> list or Desmos will show an error.',
+    quickCheck: {
+      prompt: 'If \\(\\dfrac{7x + 11}{(x + 1)(x + 3)} = \\dfrac{a}{x + 1} + \\dfrac{b}{x + 3}\\) for all \\(x \\ne -1, -3\\), use the tilde trick to find \\(a\\).',
+      answer: '2',
+      hint: 'Use x1 = [2, 4, 5, 6] and run (7x1 + 11)/((x1 + 1)(x1 + 3)) ~ a/(x1 + 1) + b/(x1 + 3) → a = 2, b = 5.'
     }
   }
 ];
