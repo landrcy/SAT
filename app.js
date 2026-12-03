@@ -17,7 +17,8 @@
     geoId: 'g1',
     geoStep: 0,
     completedLessons: [],
-    solvedQuestions: []
+    solvedQuestions: [],
+    markedQuestions: []
   };
 
   function loadState() {
@@ -34,7 +35,8 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify({
         theme: state.theme,
         completedLessons: state.completedLessons,
-        solvedQuestions: state.solvedQuestions
+        solvedQuestions: state.solvedQuestions,
+        markedQuestions: state.markedQuestions
       }));
     } catch {
       /* ignore storage quota errors */
@@ -42,22 +44,92 @@
   }
 
   const state = loadState();
-  // Ephemeral UI state for current question
+  // Ephemeral UI state for current question & Bluebook test chrome
   let selectedChoice = null;
+  let frqDraft = '';
   let answerChecked = false;
   let answerWasCorrect = false;
   let showSolution = false;
+  let elimMode = false;
+  const eliminatedMap = {}; // { qId: Set(['A', ...]) }
+  let navPopoverOpen = false;
   let calcInstance = null;
   let degreeMode = true;
 
+  // Bluebook 35-minute Math Module Timer
+  let timerSeconds = 35 * 60;
+  let timerRunning = false;
+  let timerHidden = false;
+  let timerInterval = null;
+
+  function formatTimer(sec) {
+    const m = Math.floor(sec / 60);
+    const s = sec % 60;
+    return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+  }
+
+  function syncTimerDisplay() {
+    const el = document.getElementById('bb-timer-readout');
+    if (el) el.textContent = timerHidden ? '••:••' : formatTimer(timerSeconds);
+  }
+
+  function toggleTimer() {
+    if (timerRunning) {
+      clearInterval(timerInterval);
+      timerRunning = false;
+    } else {
+      timerRunning = true;
+      timerInterval = setInterval(() => {
+        if (timerSeconds > 0) {
+          timerSeconds -= 1;
+          syncTimerDisplay();
+        } else {
+          clearInterval(timerInterval);
+          timerRunning = false;
+          showToast('Time is up for this 35-minute module!');
+        }
+      }, 1000);
+    }
+    const btn = document.getElementById('bb-timer-start');
+    if (btn) btn.textContent = timerRunning ? 'Pause' : 'Start';
+  }
+
+  function resetTimer() {
+    clearInterval(timerInterval);
+    timerRunning = false;
+    timerSeconds = 35 * 60;
+    syncTimerDisplay();
+    const btn = document.getElementById('bb-timer-start');
+    if (btn) btn.textContent = 'Start';
+  }
+
   /* ---------- DOM References ---------- */
   const viewRoot = document.getElementById('view-root');
+  const contentPaneEl = document.getElementById('content-pane');
   const workspaceEl = document.getElementById('workspace');
   const calcPaneEl = document.getElementById('calc-pane');
   const splitHandleEl = document.getElementById('split-handle');
   const calcBadgeEl = document.getElementById('calc-loaded-badge');
   const degRadBtn = document.getElementById('calc-deg-rad');
   const toastEl = document.getElementById('toast');
+  const refModalEl = document.getElementById('ref-modal');
+
+  /* ---------- Reference Sheet Modal ---------- */
+  function openRefModal() {
+    refModalEl.classList.remove('hidden');
+    renderMath(document.getElementById('ref-modal-body'));
+  }
+  function closeRefModal() {
+    refModalEl.classList.add('hidden');
+  }
+  document.getElementById('ref-sheet-btn').addEventListener('click', openRefModal);
+  document.getElementById('ref-modal-close').addEventListener('click', closeRefModal);
+  refModalEl.addEventListener('click', (e) => {
+    if (e.target === refModalEl) closeRefModal();
+  });
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !refModalEl.classList.contains('hidden')) closeRefModal();
+  });
 
   /* ---------- Toast ---------- */
   let toastTimer = null;
@@ -447,7 +519,7 @@
     renderMath(viewRoot);
   }
 
-  /* ---------- View 2: Practice Arena ---------- */
+  /* ---------- View 2: Bluebook-Style Practice Test Arena ---------- */
   function renderPractice() {
     const topics = window.SAT_QUESTION_TOPICS;
     const filtered = state.practiceTopic === 'all'
@@ -462,121 +534,223 @@
     }
     const qIdx = filtered.findIndex((item) => item.id === q.id);
     const isSolved = state.solvedQuestions.includes(q.id);
+    const isMarked = state.markedQuestions.includes(q.id);
+    const elimSet = eliminatedMap[q.id] || new Set();
 
     viewRoot.innerHTML = `
-      <div class="page-header">
-        <h1>SAT Math Practice Arena</h1>
-        <p>Solve each question using the live Desmos calculator on the right, check your answer, then load the exact Desmos walkthrough to compare.</p>
-      </div>
+      <div class="bb-shell">
+        <!-- Bluebook Top Exam Header -->
+        <div class="bb-header">
+          <div class="bb-section-info">
+            <span class="bb-section-title">Section 2, Module 2: Math</span>
+            <select class="bb-topic-select" id="bb-topic-select" aria-label="Filter question topic">
+              ${topics.map((t) => `
+                <option value="${t.id}" ${t.id === state.practiceTopic ? 'selected' : ''}>${t.label}</option>
+              `).join('')}
+            </select>
+          </div>
 
-      <div class="filter-bar">
-        <div class="filter-group">
-          ${topics.map((t) => `
-            <button class="unit-pill ${t.id === state.practiceTopic ? 'active' : ''}" data-topic="${t.id}">${t.label}</button>
-          `).join('')}
-        </div>
-      </div>
+          <div class="bb-timer-box">
+            <div class="bb-timer-display" id="bb-timer-readout">${timerHidden ? '••:••' : formatTimer(timerSeconds)}</div>
+            <div class="bb-timer-controls">
+              <button class="bb-tiny-btn" id="bb-timer-start">${timerRunning ? 'Pause' : 'Start'}</button>
+              <button class="bb-tiny-btn" id="bb-timer-hide">${timerHidden ? 'Show' : 'Hide'}</button>
+              <button class="bb-tiny-btn" id="bb-timer-reset" title="Reset 35:00 timer">Reset</button>
+            </div>
+          </div>
 
-      <div class="q-grid-strip" aria-label="Question selector">
-        ${filtered.map((item, idx) => `
-          <button class="q-dot ${item.id === q.id ? 'active' : ''} ${state.solvedQuestions.includes(item.id) ? 'solved' : ''}" data-qid="${item.id}" title="Question ${idx + 1}">
-            ${idx + 1}
-          </button>
-        `).join('')}
-      </div>
-
-      <article class="card">
-        <div class="card-meta">
-          <span class="badge badge-neutral">Question ${qIdx + 1} of ${filtered.length}</span>
-          <span class="badge ${q.difficulty !== 'Medium' ? 'badge-both' : 'badge-neutral'}">${q.difficulty}</span>
-          <span class="badge badge-neutral">${q.type === 'frq' ? 'Free Response' : 'Multiple Choice'}</span>
-          ${isSolved ? '<span class="badge badge-desmos">✓ Solved</span>' : ''}
+          <div class="bb-header-tools">
+            <button class="bb-tiny-btn" id="bb-ref-trigger">Reference</button>
+          </div>
         </div>
 
-        <div class="question-stem">${q.stem}</div>
-
-        ${q.type === 'mcq' ? `
-          <div class="choices-list">
-            ${q.choices.map((c) => {
-              let cls = 'choice-btn';
-              if (selectedChoice === c.key) cls += ' selected';
-              if (answerChecked) {
-                if (c.key === q.correctChoice) cls += ' is-correct';
-                else if (selectedChoice === c.key && c.key !== q.correctChoice) cls += ' is-wrong';
-              }
-              return `
-                <button class="${cls}" data-choice="${c.key}">
-                  <span class="choice-letter">${c.key}</span>
-                  <span>${c.text}</span>
+        <!-- Centered Bluebook Question Stage -->
+        <div class="bb-stage" id="bb-stage">
+          <div class="bb-stage-inner">
+            <!-- Bluebook Question Number & Mark-for-Review Ribbon -->
+            <div class="bb-q-ribbon">
+              <div class="bb-q-ribbon-left">
+                <span class="bb-qnum">${qIdx + 1}</span>
+                <button class="bb-flag-btn ${isMarked ? 'flagged' : ''}" id="bb-flag-btn">
+                  <span>${isMarked ? '⚑' : '⚐'}</span>
+                  <span>${isMarked ? 'Marked for Review' : 'Mark for Review'}</span>
                 </button>
-              `;
-            }).join('')}
-          </div>
-        ` : `
-          <div class="qc-input-row" style="margin-bottom:14px;">
-            <input type="text" class="text-input" id="frq-input" placeholder="Type answer (e.g. 16 or 7/25)" autocomplete="off" />
-          </div>
-        `}
+                <span class="badge ${q.difficulty !== 'Medium' ? 'badge-both' : 'badge-neutral'}">${q.difficulty}</span>
+                ${isSolved ? '<span class="badge badge-desmos">✓ Solved</span>' : ''}
+              </div>
 
-        <div class="action-row">
-          <button class="btn btn-primary" id="btn-check-q">Check Answer</button>
-          <button class="btn btn-secondary" id="btn-toggle-sol">${showSolution ? 'Hide Walkthrough' : 'Show Desmos Walkthrough'}</button>
-          <button class="btn btn-secondary" id="btn-load-q-desmos">Load Solution into Desmos</button>
+              ${q.type === 'mcq' ? `
+                <button class="bb-elim-toggle ${elimMode ? 'active' : ''}" id="bb-elim-toggle" title="Toggle option eliminator">
+                  <span style="text-decoration:line-through;">ABC</span>
+                </button>
+              ` : '<span class="badge badge-neutral">Student-Produced Response</span>'}
+            </div>
+
+            <div class="question-stem">${q.stem}</div>
+
+            ${q.type === 'mcq' ? `
+              <div class="choices-list">
+                ${q.choices.map((c) => {
+                  const isElim = elimSet.has(c.key);
+                  let cls = 'choice-btn';
+                  if (selectedChoice === c.key) cls += ' selected';
+                  if (answerChecked) {
+                    if (c.key === q.correctChoice) cls += ' is-correct';
+                    else if (selectedChoice === c.key && c.key !== q.correctChoice) cls += ' is-wrong';
+                  }
+                  return `
+                    <div class="bb-choice-row ${isElim ? 'eliminated' : ''}">
+                      <button class="${cls}" data-choice="${c.key}">
+                        <span class="choice-letter">${c.key}</span>
+                        <span>${c.text}</span>
+                      </button>
+                      ${elimMode ? `
+                        <button class="bb-strike-btn" data-elim="${c.key}" title="${isElim ? 'Undo eliminate' : 'Eliminate choice ' + c.key}">
+                          ${isElim ? '↺' : '✕'}
+                        </button>
+                      ` : ''}
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            ` : `
+              <div class="bb-frq-box">
+                <div class="qc-input-row">
+                  <input type="text" class="text-input" id="frq-input" value="${frqDraft.replace(/"/g, '&quot;')}" placeholder="Enter answer (e.g. 16 or 7/25)" autocomplete="off" />
+                </div>
+                <div class="bb-frq-preview" id="bb-frq-preview">Answer Preview: <strong>${frqDraft || '—'}</strong></div>
+              </div>
+            `}
+
+            <div class="action-row">
+              <button class="btn btn-primary" id="btn-check-q">Check Answer</button>
+              <button class="btn btn-secondary" id="btn-toggle-sol">${showSolution ? 'Hide Walkthrough' : 'Desmos Walkthrough'}</button>
+              <button class="btn btn-secondary" id="btn-load-q-desmos">Load Solution into Desmos</button>
+            </div>
+
+            <div id="q-feedback">
+              ${answerChecked ? `
+                <div class="feedback-banner ${answerWasCorrect ? 'correct' : 'wrong'}">
+                  ${answerWasCorrect
+                    ? '<strong>Correct!</strong> Check the Desmos walkthrough below if you want to compare setups.'
+                    : `<strong>Not quite.</strong> Correct answer: <code>${q.type === 'mcq' ? q.correctChoice : q.acceptedAnswers[0]}</code>. Check the Desmos walkthrough below.`}
+                </div>
+              ` : ''}
+            </div>
+
+            ${showSolution ? `
+              <div class="solution-panel">
+                <div class="card-meta">
+                  ${methodBadgeHtml(q.method, q.methodLabel)}
+                  <span class="badge badge-neutral">Answer: ${q.type === 'mcq' ? q.correctChoice : q.acceptedAnswers[0]}</span>
+                </div>
+
+                <div class="section-label">Desmos Step-by-Step</div>
+                <ol class="steps-list">
+                  ${q.desmosSteps.map((s, i) => `
+                    <li class="step-item">
+                      <span class="step-num">${i + 1}</span>
+                      <div class="step-body">${s}</div>
+                    </li>
+                  `).join('')}
+                </ol>
+
+                <div class="callout callout-tip"><strong>By-Hand Backup:</strong> ${q.byHand}</div>
+                <div class="callout callout-warn"><strong>SAT Trap to Watch:</strong> ${q.trap}</div>
+              </div>
+            ` : ''}
+          </div>
         </div>
 
-        <div id="q-feedback">
-          ${answerChecked ? `
-            <div class="feedback-banner ${answerWasCorrect ? 'correct' : 'wrong'}">
-              ${answerWasCorrect
-                ? '<strong>Spot on!</strong> Nice work — check the walkthrough below if you want to compare the fastest Desmos setup.'
-                : `<strong>Not quite.</strong> Correct answer: <code>${q.type === 'mcq' ? q.correctChoice : q.acceptedAnswers[0]}</code>. Open the walkthrough below to see the exact Desmos shortcut.`}
+        <!-- Sticky Bottom Bluebook Footer -->
+        <div class="bb-footer">
+          <span class="bb-footer-name">SAT Desmos Practice</span>
+
+          <button class="bb-nav-trigger" id="bb-nav-trigger" aria-expanded="${navPopoverOpen}">
+            <span>Question ${qIdx + 1} of ${filtered.length}</span>
+            <span>${navPopoverOpen ? '⌄' : '⌃'}</span>
+          </button>
+
+          <div class="bb-footer-actions">
+            <button class="bb-pill-btn secondary" id="q-prev" ${qIdx === 0 ? 'disabled' : ''}>Back</button>
+            <button class="bb-pill-btn primary" id="q-next" ${qIdx === filtered.length - 1 ? 'disabled' : ''}>Next</button>
+          </div>
+
+          ${navPopoverOpen ? `
+            <div class="bb-nav-popover" id="bb-nav-popover" role="dialog" aria-label="Question navigator">
+              <div class="bb-nav-pop-head">
+                <span>Section 2, Module 2: Math Questions</span>
+                <button class="bb-tiny-btn" id="bb-nav-close">✕</button>
+              </div>
+              <div class="bb-nav-legend">
+                <span>● Current</span>
+                <span>■ Solved</span>
+                <span>⚑ Marked for Review</span>
+              </div>
+              <div class="bb-nav-grid">
+                ${filtered.map((item, idx) => {
+                  const isCurr = item.id === q.id;
+                  const isDone = state.solvedQuestions.includes(item.id);
+                  const isFlag = state.markedQuestions.includes(item.id);
+                  return `
+                    <button class="bb-nav-cell ${isCurr ? 'current' : ''} ${isDone ? 'solved' : ''}" data-qid="${item.id}">
+                      ${idx + 1}
+                      ${isFlag ? '<span class="bb-nav-flag-dot" title="Marked for Review"></span>' : ''}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
             </div>
           ` : ''}
         </div>
-
-        ${showSolution ? `
-          <div class="solution-panel">
-            <div class="card-meta">
-              ${methodBadgeHtml(q.method, q.methodLabel)}
-              <span class="badge badge-neutral">Answer: ${q.type === 'mcq' ? q.correctChoice : q.acceptedAnswers[0]}</span>
-            </div>
-
-            <div class="section-label">Desmos Step-by-Step</div>
-            <ol class="steps-list">
-              ${q.desmosSteps.map((s, i) => `
-                <li class="step-item">
-                  <span class="step-num">${i + 1}</span>
-                  <div class="step-body">${s}</div>
-                </li>
-              `).join('')}
-            </ol>
-
-            <div class="callout callout-tip"><strong>By-Hand Backup:</strong> ${q.byHand}</div>
-            <div class="callout callout-warn"><strong>SAT Trap to Watch:</strong> ${q.trap}</div>
-          </div>
-        ` : ''}
-
-        <div class="lesson-nav-footer">
-          <button class="btn btn-secondary" id="q-prev" ${qIdx === 0 ? 'disabled' : ''}>← Previous</button>
-          <button class="btn btn-primary" id="q-next" ${qIdx === filtered.length - 1 ? 'disabled' : ''}>Next Question →</button>
-        </div>
-      </article>
+      </div>
     `;
 
-    // Topic filters
-    viewRoot.querySelectorAll('[data-topic]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        state.practiceTopic = btn.dataset.topic;
-        resetQuestionUi();
-        renderPractice();
-      });
+    // Topic dropdown
+    document.getElementById('bb-topic-select').addEventListener('change', (e) => {
+      state.practiceTopic = e.target.value;
+      navPopoverOpen = false;
+      resetQuestionUi();
+      renderPractice();
     });
 
-    // Question dots
-    viewRoot.querySelectorAll('[data-qid]').forEach((btn) => {
+    // Timer controls
+    document.getElementById('bb-timer-start').addEventListener('click', toggleTimer);
+    document.getElementById('bb-timer-reset').addEventListener('click', resetTimer);
+    document.getElementById('bb-timer-hide').addEventListener('click', () => {
+      timerHidden = !timerHidden;
+      syncTimerDisplay();
+      document.getElementById('bb-timer-hide').textContent = timerHidden ? 'Show' : 'Hide';
+    });
+
+    document.getElementById('bb-ref-trigger').addEventListener('click', openRefModal);
+
+    // Mark for Review flag
+    document.getElementById('bb-flag-btn').addEventListener('click', () => {
+      if (state.markedQuestions.includes(q.id)) {
+        state.markedQuestions = state.markedQuestions.filter((id) => id !== q.id);
+      } else {
+        state.markedQuestions.push(q.id);
+      }
+      saveState();
+      renderPractice();
+    });
+
+    // Option Eliminator toggle & per-choice strikethrough
+    const elimToggleBtn = document.getElementById('bb-elim-toggle');
+    if (elimToggleBtn) {
+      elimToggleBtn.addEventListener('click', () => {
+        elimMode = !elimMode;
+        renderPractice();
+      });
+    }
+
+    viewRoot.querySelectorAll('[data-elim]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        state.questionId = btn.dataset.qid;
-        resetQuestionUi();
+        if (!eliminatedMap[q.id]) eliminatedMap[q.id] = new Set();
+        const key = btn.dataset.elim;
+        if (eliminatedMap[q.id].has(key)) eliminatedMap[q.id].delete(key);
+        else eliminatedMap[q.id].add(key);
         renderPractice();
       });
     });
@@ -590,6 +764,16 @@
       });
     });
 
+    // Live FRQ Answer Preview
+    const frqInput = document.getElementById('frq-input');
+    if (frqInput) {
+      frqInput.addEventListener('input', (e) => {
+        frqDraft = e.target.value;
+        const prev = document.getElementById('bb-frq-preview');
+        if (prev) prev.innerHTML = `Answer Preview: <strong>${frqDraft || '—'}</strong>`;
+      });
+    }
+
     // Check answer
     const doCheck = () => {
       if (q.type === 'mcq') {
@@ -599,7 +783,8 @@
         }
         answerWasCorrect = selectedChoice === q.correctChoice;
       } else {
-        const val = document.getElementById('frq-input').value;
+        const val = frqInput ? frqInput.value : frqDraft;
+        frqDraft = val;
         if (!val.trim()) {
           showToast('Type an answer first!');
           return;
@@ -617,7 +802,6 @@
     };
 
     document.getElementById('btn-check-q').addEventListener('click', doCheck);
-    const frqInput = document.getElementById('frq-input');
     if (frqInput) {
       frqInput.addEventListener('keydown', (e) => {
         if (e.key === 'Enter') doCheck();
@@ -633,9 +817,33 @@
       loadIntoDesmos(q.desmosExpressions, `Q${qIdx + 1} Solution`);
     });
 
+    // Bottom Navigator Popover
+    document.getElementById('bb-nav-trigger').addEventListener('click', () => {
+      navPopoverOpen = !navPopoverOpen;
+      renderPractice();
+    });
+
+    const navClose = document.getElementById('bb-nav-close');
+    if (navClose) {
+      navClose.addEventListener('click', () => {
+        navPopoverOpen = false;
+        renderPractice();
+      });
+    }
+
+    viewRoot.querySelectorAll('[data-qid]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.questionId = btn.dataset.qid;
+        navPopoverOpen = false;
+        resetQuestionUi();
+        renderPractice();
+      });
+    });
+
     document.getElementById('q-prev').addEventListener('click', () => {
       if (qIdx > 0) {
         state.questionId = filtered[qIdx - 1].id;
+        navPopoverOpen = false;
         resetQuestionUi();
         renderPractice();
       }
@@ -644,6 +852,7 @@
     document.getElementById('q-next').addEventListener('click', () => {
       if (qIdx < filtered.length - 1) {
         state.questionId = filtered[qIdx + 1].id;
+        navPopoverOpen = false;
         resetQuestionUi();
         renderPractice();
       }
@@ -654,6 +863,7 @@
 
   function resetQuestionUi() {
     selectedChoice = null;
+    frqDraft = '';
     answerChecked = false;
     answerWasCorrect = false;
     showSolution = false;
@@ -801,6 +1011,7 @@
   /* ---------- Master Render ---------- */
   function renderView() {
     updateProgressPills();
+    contentPaneEl.classList.toggle('bb-mode', state.tab === 'practice');
     if (state.tab === 'course') renderCourse();
     else if (state.tab === 'practice') renderPractice();
     else if (state.tab === 'geometry') renderGeometry();

@@ -57,6 +57,11 @@
         <span>Desmos</span>
       </button>
 
+      <button class="icon-btn" id="ref-sheet-btn" title="Open SAT Math Reference Sheet" aria-label="Reference Sheet">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <span class="hide-sm">Reference</span>
+      </button>
+
       <button class="icon-btn" id="toggle-calc-pane" title="Show or hide calculator panel" aria-label="Toggle Calculator Pane">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="12" y1="3" x2="12" y2="21"/></svg>
         <span class="hide-sm" id="toggle-calc-label">Hide Desmos</span>
@@ -102,6 +107,70 @@
         <a href="https://www.desmos.com/testing/cb-sat-ap/graphing" target="_blank" rel="noopener noreferrer" class="calc-ext-link">SAT Test Mode ↗</a>
       </div>
     </aside>
+  </div>
+
+  <!-- Official-Style SAT Math Reference Sheet Modal -->
+  <div class="modal-backdrop hidden" id="ref-modal" role="dialog" aria-modal="true" aria-labelledby="ref-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="ref-modal-title">SAT Math Reference Sheet</h2>
+        <button class="icon-btn" id="ref-modal-close" aria-label="Close Reference Sheet">✕</button>
+      </div>
+      <div class="modal-body" id="ref-modal-body">
+        <div class="ref-grid">
+          <div class="ref-item">
+            <div class="ref-title">Circle</div>
+            <div class="ref-formula">\(A = \pi r^2\)</div>
+            <div class="ref-formula">\(C = 2\pi r\)</div>
+          </div>
+          <div class="ref-item">
+            <div class="ref-title">Rectangle</div>
+            <div class="ref-formula">\(A = \ell w\)</div>
+          </div>
+          <div class="ref-item">
+            <div class="ref-title">Triangle</div>
+            <div class="ref-formula">\(A = \tfrac{1}{2}bh\)</div>
+          </div>
+          <div class="ref-item">
+            <div class="ref-title">Pythagorean Theorem</div>
+            <div class="ref-formula">\(c^2 = a^2 + b^2\)</div>
+          </div>
+          <div class="ref-item">
+            <div class="ref-title">30°–60°–90° Triangle</div>
+            <div class="ref-formula">Sides: \(s,\; s\sqrt{3},\; 2s\)</div>
+          </div>
+          <div class="ref-item">
+            <div class="ref-title">45°–45°–90° Triangle</div>
+            <div class="ref-formula">Sides: \(s,\; s,\; s\sqrt{2}\)</div>
+          </div>
+          <div class="ref-item">
+            <div class="ref-title">Rectangular Prism</div>
+            <div class="ref-formula">\(V = \ell w h\)</div>
+          </div>
+          <div class="ref-item">
+            <div class="ref-title">Cylinder</div>
+            <div class="ref-formula">\(V = \pi r^2 h\)</div>
+          </div>
+          <div class="ref-item">
+            <div class="ref-title">Sphere</div>
+            <div class="ref-formula">\(V = \tfrac{4}{3}\pi r^3\)</div>
+          </div>
+          <div class="ref-item">
+            <div class="ref-title">Cone</div>
+            <div class="ref-formula">\(V = \tfrac{1}{3}\pi r^2 h\)</div>
+          </div>
+          <div class="ref-item">
+            <div class="ref-title">Pyramid</div>
+            <div class="ref-formula">\(V = \tfrac{1}{3}\ell w h\)</div>
+          </div>
+          <div class="ref-item">
+            <div class="ref-title">Circle Angles &amp; Radians</div>
+            <div class="ref-formula">\(360^\circ = 2\pi\text{ rad}\)</div>
+            <div class="ref-formula">Triangle sum \(= 180^\circ\)</div>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- Toast notification for Desmos loads / feedback -->

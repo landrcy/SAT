@@ -1269,3 +1269,495 @@ code {
     padding: 16px;
   }
 }
+
+/* ==========================================================================
+   Bluebook Practice Test Mode Layout
+   ========================================================================== */
+
+.content-pane.bb-mode {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.content-pane.bb-mode #view-root {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.bb-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+/* Bluebook Top Exam Header */
+.bb-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 22px;
+  background: var(--surface);
+  border-bottom: 2px dashed var(--border-strong);
+  flex-shrink: 0;
+}
+
+.bb-section-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.bb-section-title {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.bb-topic-select {
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 3px 8px;
+  cursor: pointer;
+  max-width: 210px;
+}
+
+.bb-timer-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.bb-timer-display {
+  font-family: var(--font-mono);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--text);
+  line-height: 1;
+}
+
+.bb-timer-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.bb-tiny-btn {
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.bb-tiny-btn:hover {
+  background: var(--surface-subtle);
+  color: var(--text);
+}
+
+.bb-header-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Scrollable Centered Question Stage */
+.bb-stage {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 26px 28px 36px;
+  background: var(--surface);
+}
+
+.bb-stage-inner {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+/* Question Number Ribbon (Bluebook Style) */
+.bb-q-ribbon {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 10px;
+  margin-bottom: 18px;
+  border-bottom: 2px dashed var(--border);
+}
+
+.bb-q-ribbon-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bb-qnum {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  height: 28px;
+  padding: 0 8px;
+  background: var(--text);
+  color: var(--surface);
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  font-weight: 700;
+  border-radius: 4px;
+}
+
+.bb-flag-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.bb-flag-btn:hover {
+  background: var(--surface-subtle);
+  color: var(--text);
+}
+
+.bb-flag-btn.flagged {
+  background: var(--amber-soft);
+  border-color: var(--amber-border);
+  color: var(--amber);
+}
+
+.bb-elim-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 9px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.bb-elim-toggle.active {
+  background: var(--blue-soft);
+  border-color: var(--blue-border);
+  color: var(--blue);
+}
+
+/* Bluebook Answer Choice Row with Option Eliminator */
+.bb-choice-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bb-choice-row .choice-btn {
+  flex: 1;
+}
+
+.bb-choice-row.eliminated .choice-btn {
+  opacity: 0.42;
+  text-decoration: line-through;
+}
+
+.bb-strike-btn {
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bb-strike-btn:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.bb-choice-row.eliminated .bb-strike-btn {
+  background: var(--surface-subtle);
+  color: var(--text);
+}
+
+/* Free-Response Bluebook Input Box */
+.bb-frq-box {
+  padding: 16px;
+  border-radius: var(--radius-md);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  margin-bottom: 16px;
+}
+
+.bb-frq-preview {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+}
+
+/* Sticky Bottom Bluebook Footer */
+.bb-footer {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 22px;
+  background: var(--surface);
+  border-top: 2px dashed var(--border-strong);
+  flex-shrink: 0;
+}
+
+.bb-footer-name {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.bb-nav-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: none;
+  background: var(--text);
+  color: var(--surface);
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.bb-nav-trigger:hover {
+  opacity: 0.92;
+}
+
+.bb-footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bb-pill-btn {
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid var(--blue);
+  transition: opacity 0.15s ease, background 0.15s ease;
+}
+
+.bb-pill-btn.secondary {
+  background: var(--surface);
+  color: var(--blue);
+}
+
+.bb-pill-btn.primary {
+  background: var(--blue);
+  color: #ffffff;
+}
+
+.bb-pill-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Bluebook Question Navigator Popover */
+.bb-nav-popover {
+  position: absolute;
+  bottom: 66px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(440px, calc(100% - 28px));
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: 16px 18px;
+  z-index: 30;
+}
+
+.bb-nav-pop-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  font-weight: 800;
+}
+
+.bb-nav-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.bb-nav-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+  gap: 8px;
+}
+
+.bb-nav-cell {
+  position: relative;
+  height: 36px;
+  border-radius: 6px;
+  border: 1.5px dashed var(--border-strong);
+  background: var(--surface);
+  color: var(--blue);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.bb-nav-cell.solved {
+  border-style: solid;
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.bb-nav-cell.current {
+  border-style: solid;
+  border-color: var(--text);
+  background: var(--text);
+  color: var(--surface);
+}
+
+.bb-nav-flag-dot {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--amber);
+  border: 2px solid var(--surface);
+}
+
+/* Official Reference Sheet Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.modal-dialog {
+  width: min(680px, 100%);
+  max-height: 85vh;
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.modal-header h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.modal-body {
+  padding: 18px 20px 22px;
+}
+
+.ref-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+  gap: 10px;
+}
+
+.ref-item {
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+}
+
+.ref-title {
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 6px;
+}
+
+.ref-formula {
+  font-size: 14px;
+  color: var(--text);
+  margin-top: 2px;
+}
+
+@media (max-width: 960px) {
+  .bb-header {
+    padding: 10px 14px;
+    flex-wrap: wrap;
+  }
+  .bb-stage {
+    padding: 18px 14px 28px;
+  }
+  .bb-footer {
+    padding: 10px 14px;
+  }
+  .bb-footer-name {
+    display: none;
+  }
+}
