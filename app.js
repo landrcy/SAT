@@ -347,12 +347,11 @@
     viewRoot.innerHTML = `
       <div class="course-shell">
         <div class="page-header">
-          <h1>SAT Desmos Crash Course</h1>
-          <p>Master every high-leverage Desmos move on the Digital SAT — free forever, with a live calculator right beside every lesson.</p>
-          <div class="progress-strip">
-            <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
-            <span class="progress-label">${state.completedLessons.length} of ${lessons.length} mastered (${pct}%)</span>
+          <div class="page-header-row">
+            <h1>SAT Desmos</h1>
+            <span class="progress-label">${state.completedLessons.length} / ${lessons.length} (${pct}%)</span>
           </div>
+          <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
         </div>
 
         <div class="unit-tabs" role="tablist" aria-label="Course units">

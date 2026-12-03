@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#15803d"/>
+  <!-- Subtle axis crosshair -->
+  <line x1="14" y1="46" x2="50" y2="46" stroke="#ffffff" stroke-opacity="0.32" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="32" y1="14" x2="32" y2="50" stroke="#ffffff" stroke-opacity="0.32" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Crisp parabola curve -->
+  <path d="M 16 18 Q 32 62 48 18" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- Vertex dot -->
+  <circle cx="32" cy="40" r="4.2" fill="#ffffff"/>
+</svg>

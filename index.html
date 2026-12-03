@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SAT Desmos — Free Digital SAT Math Crash Course &amp; Practice</title>
-  <meta name="description" content="100% free Digital SAT Math &amp; Desmos crash course with a built-in live Desmos graphing calculator, regression &amp; slider mastery, interactive practice drills, and an Advanced Geometry lab." />
+  <title>SAT Desmos</title>
+  <meta name="description" content="Free Digital SAT Math &amp; Desmos course, live calculator, Bluebook-style practice, and geometry lab." />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
 
   <!-- Fonts: Plus Jakarta Sans (headings), Inter (body), JetBrains Mono (Desmos keystrokes) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -26,24 +27,21 @@
   <header class="topbar" role="banner">
     <div class="topbar-left">
       <a href="#course" class="brand" id="brand-home" aria-label="SAT Desmos Home">
-        <span class="brand-mark" aria-hidden="true">f(x)</span>
-        <span class="brand-text">
-          <span class="brand-title">SAT Desmos</span>
-          <span class="brand-sub">100% Free Crash Course</span>
-        </span>
+        <img src="favicon.svg" alt="" class="brand-icon" width="26" height="26" />
+        <span class="brand-title">SAT Desmos</span>
       </a>
 
       <nav class="main-nav" aria-label="Primary navigation">
         <button class="nav-tab active" data-tab="course" id="nav-course">
-          <span>Desmos Course</span>
+          <span>Course</span>
           <span class="nav-count" id="course-progress-pill">0/19</span>
         </button>
         <button class="nav-tab" data-tab="practice" id="nav-practice">
-          <span>Practice Arena</span>
+          <span>Practice</span>
           <span class="nav-count" id="practice-progress-pill">0/28</span>
         </button>
         <button class="nav-tab" data-tab="geometry" id="nav-geometry">
-          <span>Advanced Geometry</span>
+          <span>Geometry</span>
         </button>
         <button class="nav-tab" data-tab="cheatsheet" id="nav-cheatsheet">
           <span>Cheat Sheet</span>
@@ -89,8 +87,7 @@
     <aside class="calc-pane" id="calc-pane" aria-label="Live Desmos Graphing Calculator">
       <div class="calc-toolbar">
         <div class="calc-toolbar-left">
-          <span class="calc-dot" aria-hidden="true"></span>
-          <span class="calc-title">Bluebook Desmos</span>
+          <span class="calc-title">Desmos</span>
           <span class="calc-status" id="calc-loaded-badge">Ready</span>
         </div>
         <div class="calc-toolbar-actions">
@@ -103,8 +100,8 @@
       <div class="calc-container" id="desmos-calculator"></div>
 
       <div class="calc-footer">
-        <span>Tip: Use <kbd>~</kbd> for regression, <kbd>→</kbd> to exit roots/exponents, and never use <kbd>r</kbd> as a slider.</span>
-        <a href="https://www.desmos.com/testing/cb-sat-ap/graphing" target="_blank" rel="noopener noreferrer" class="calc-ext-link">SAT Test Mode ↗</a>
+        <span><kbd>~</kbd> regression · <kbd>→</kbd> exit roots · avoid <kbd>r</kbd> sliders</span>
+        <a href="https://www.desmos.com/testing/cb-sat-ap/graphing" target="_blank" rel="noopener noreferrer" class="calc-ext-link">Test Mode ↗</a>
       </div>
     </aside>
   </div>
