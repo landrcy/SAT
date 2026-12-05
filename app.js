@@ -9,11 +9,13 @@
   const STORAGE_KEY = 'sat_desmos_state_v1';
   const defaultState = {
     theme: 'light',
-    tab: 'course',
+    tab: 'math-course',
     unitId: 'u1',
-    lessonId: 'l1',
+    mathLessonId: 'l1',
+    readingLessonId: 'l20',
     practiceTopic: 'all',
-    questionId: 'q1',
+    mathQuestionId: 'q1',
+    readingQuestionId: 'q29',
     geoId: 'g1',
     geoStep: 0,
     completedLessons: [],
@@ -55,6 +57,7 @@
   let navPopoverOpen = false;
   let calcInstance = null;
   let degreeMode = true;
+  let userHidCalc = false;
 
   // Bluebook 35-minute Math Module Timer
   let timerSeconds = 35 * 60;
@@ -221,8 +224,21 @@
   });
 
   /* ---------- Split Pane & Mobile Calculator Controls ---------- */
+  function syncCalcVisibility() {
+    const isReadingTab = state.tab === 'reading-course' || state.tab === 'reading-practice';
+    const shouldHide = isReadingTab ? true : userHidCalc;
+    workspaceEl.classList.toggle('calc-hidden', shouldHide);
+    document.getElementById('toggle-calc-label').textContent = shouldHide ? 'Show Desmos' : 'Hide Desmos';
+    if (!shouldHide && calcInstance) {
+      setTimeout(() => calcInstance.resize(), 60);
+    }
+  }
+
   document.getElementById('toggle-calc-pane').addEventListener('click', () => {
     const isHidden = workspaceEl.classList.toggle('calc-hidden');
+    if (state.tab !== 'reading-course' && state.tab !== 'reading-practice') {
+      userHidCalc = isHidden;
+    }
     document.getElementById('toggle-calc-label').textContent = isHidden ? 'Show Desmos' : 'Hide Desmos';
     if (!isHidden && calcInstance) {
       setTimeout(() => calcInstance.resize(), 60);
@@ -307,16 +323,43 @@
     return `<span class="badge ${cls}">${label}</span>`;
   }
 
+  function getMathLessons() {
+    return window.SAT_LESSONS.filter((l) => l.unit !== 'u6');
+  }
+
+  function getReadingLessons() {
+    return window.SAT_LESSONS.filter((l) => l.unit === 'u6');
+  }
+
+  function getMathQuestions() {
+    return window.SAT_QUESTIONS.filter((q) => q.topic !== 'grammar');
+  }
+
+  function getReadingQuestions() {
+    return window.SAT_QUESTIONS.filter((q) => q.topic === 'grammar');
+  }
+
   function updateProgressPills() {
-    document.getElementById('course-progress-pill').textContent =
-      `${state.completedLessons.length}/${window.SAT_LESSONS.length}`;
-    document.getElementById('practice-progress-pill').textContent =
-      `${state.solvedQuestions.length}/${window.SAT_QUESTIONS.length}`;
+    const mathL = getMathLessons();
+    const readL = getReadingLessons();
+    const mathQ = getMathQuestions();
+    const readQ = getReadingQuestions();
+
+    const mathLDone = mathL.filter((l) => state.completedLessons.includes(l.id)).length;
+    const readLDone = readL.filter((l) => state.completedLessons.includes(l.id)).length;
+    const mathQDone = mathQ.filter((q) => state.solvedQuestions.includes(q.id)).length;
+    const readQDone = readQ.filter((q) => state.solvedQuestions.includes(q.id)).length;
+
+    document.getElementById('math-course-pill').textContent = `${mathLDone}/${mathL.length}`;
+    document.getElementById('math-practice-pill').textContent = `${mathQDone}/${mathQ.length}`;
+    document.getElementById('reading-course-pill').textContent = `${readLDone}/${readL.length}`;
+    document.getElementById('reading-practice-pill').textContent = `${readQDone}/${readQ.length}`;
   }
 
   /* ---------- Navigation ---------- */
   function switchTab(tab) {
     state.tab = tab;
+    navPopoverOpen = false;
     document.querySelectorAll('.nav-tab').forEach((btn) => {
       btn.classList.toggle('active', btn.dataset.tab === tab);
     });
@@ -330,42 +373,54 @@
 
   document.getElementById('brand-home').addEventListener('click', (e) => {
     e.preventDefault();
-    switchTab('course');
+    switchTab('math-course');
   });
 
-  /* ---------- View 1: Desmos Crash Course ---------- */
-  function renderCourse() {
-    const lessons = window.SAT_LESSONS;
-    const units = window.SAT_UNITS;
-    const lesson = lessons.find((l) => l.id === state.lessonId) || lessons[0];
-    state.unitId = lesson.unit;
-    const unitLessons = lessons.filter((l) => l.unit === state.unitId);
+  /* ---------- View 1: Math & Reading Courses ---------- */
+  function renderCourse(section) {
+    const isReading = section === 'reading';
+    const lessons = isReading ? getReadingLessons() : getMathLessons();
+    const units = isReading ? [] : window.SAT_UNITS.filter((u) => u.id !== 'u6');
+    const activeLessonId = isReading ? state.readingLessonId : state.mathLessonId;
+    const lesson = lessons.find((l) => l.id === activeLessonId) || lessons[0];
+
+    if (isReading) state.readingLessonId = lesson.id;
+    else {
+      state.mathLessonId = lesson.id;
+      state.unitId = lesson.unit;
+    }
+
+    const visibleLessons = isReading ? lessons : lessons.filter((l) => l.unit === state.unitId);
     const currentIndex = lessons.findIndex((l) => l.id === lesson.id);
     const isDone = state.completedLessons.includes(lesson.id);
-    const pct = Math.round((state.completedLessons.length / lessons.length) * 100);
+    const sectionDoneCount = lessons.filter((l) => state.completedLessons.includes(l.id)).length;
+    const pct = Math.round((sectionDoneCount / lessons.length) * 100);
 
     viewRoot.innerHTML = `
       <div class="course-shell">
         <div class="page-header">
           <div class="page-header-row">
-            <h1>SAT Desmos</h1>
-            <span class="progress-label">${state.completedLessons.length} / ${lessons.length} (${pct}%)</span>
+            <h1>${isReading ? 'Reading & Writing — Grammar' : 'Math — SAT Desmos'}</h1>
+            <span class="progress-label">${sectionDoneCount} / ${lessons.length} (${pct}%)</span>
           </div>
           <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
         </div>
 
-        <div class="unit-tabs" role="tablist" aria-label="Course units">
-          ${units.map((u) => `
-            <button class="unit-pill ${u.id === state.unitId ? 'active' : ''}" data-unit="${u.id}">${u.label}</button>
-          `).join('')}
-        </div>
+        ${!isReading ? `
+          <div class="unit-tabs" role="tablist" aria-label="Course units">
+            ${units.map((u) => `
+              <button class="unit-pill ${u.id === state.unitId ? 'active' : ''}" data-unit="${u.id}">${u.label}</button>
+            `).join('')}
+          </div>
+        ` : ''}
 
         <div class="lesson-list-strip">
-          ${unitLessons.map((l) => {
+          ${visibleLessons.map((l, idx) => {
             const done = state.completedLessons.includes(l.id);
+            const displayNum = isReading ? (idx + 1) : l.num;
             return `
               <button class="lesson-chip ${l.id === lesson.id ? 'active' : ''} ${done ? 'done' : ''}" data-lesson="${l.id}">
-                <span class="lesson-chip-num">${done ? '✓' : l.num}</span>
+                <span class="lesson-chip-num">${done ? '✓' : displayNum}</span>
                 <span class="lesson-chip-title">${l.title}</span>
               </button>
             `;
@@ -374,7 +429,7 @@
 
         <article class="card">
           <div class="card-meta">
-            <span class="badge badge-neutral">Lesson ${lesson.num} of ${lessons.length}</span>
+            <span class="badge badge-neutral">Lesson ${currentIndex + 1} of ${lessons.length}</span>
             ${methodBadgeHtml(lesson.method, lesson.methodLabel)}
             ${isDone ? '<span class="badge badge-desmos">✓ Completed</span>' : ''}
           </div>
@@ -393,7 +448,7 @@
             </div>
           ` : ''}
 
-          <div class="section-label">${lesson.unit === 'u6' ? 'Key Grammar Rules' : 'Step-by-Step Desmos Move'}</div>
+          <div class="section-label">${isReading ? 'Key Grammar Rules' : 'Step-by-Step Desmos Move'}</div>
           <ol class="steps-list">
             ${lesson.steps.map((s, idx) => `
               <li class="step-item">
@@ -423,7 +478,7 @@
           <div class="callout callout-warn">${lesson.trap}</div>
 
           <div class="quick-check">
-            <div class="section-label" style="margin-top:0;">${lesson.unit === 'u6' ? 'Quick Check' : 'Quick Check (Try It in Desmos!)'}</div>
+            <div class="section-label" style="margin-top:0;">${isReading ? 'Quick Check' : 'Quick Check (Try It in Desmos!)'}</div>
             <p class="qc-prompt">${lesson.quickCheck.prompt}</p>
             <div class="qc-input-row">
               <input type="text" class="text-input" id="qc-input" placeholder="Your answer..." autocomplete="off" />
@@ -436,28 +491,29 @@
           <div class="lesson-nav-footer">
             <button class="btn btn-secondary" id="lesson-prev" ${currentIndex === 0 ? 'disabled' : ''}>← Previous</button>
             <button class="btn btn-primary" id="lesson-next">
-              ${currentIndex < lessons.length - 1 ? 'Next Lesson →' : 'Go to Practice →'}
+              ${currentIndex < lessons.length - 1 ? 'Next Lesson →' : (isReading ? 'Go to Reading Practice →' : 'Go to Math Practice →')}
             </button>
           </div>
         </article>
       </div>
     `;
 
-    // Bind unit switches
+    // Bind unit switches (Math only)
     viewRoot.querySelectorAll('.unit-pill').forEach((btn) => {
       btn.addEventListener('click', () => {
         state.unitId = btn.dataset.unit;
         const firstInUnit = lessons.find((l) => l.unit === state.unitId);
-        if (firstInUnit) state.lessonId = firstInUnit.id;
-        renderCourse();
+        if (firstInUnit) state.mathLessonId = firstInUnit.id;
+        renderCourse(section);
       });
     });
 
     // Bind lesson chips
     viewRoot.querySelectorAll('.lesson-chip').forEach((btn) => {
       btn.addEventListener('click', () => {
-        state.lessonId = btn.dataset.lesson;
-        renderCourse();
+        if (isReading) state.readingLessonId = btn.dataset.lesson;
+        else state.mathLessonId = btn.dataset.lesson;
+        renderCourse(section);
       });
     });
 
@@ -499,61 +555,75 @@
       }
       saveState();
       updateProgressPills();
-      renderCourse();
+      renderCourse(section);
     });
 
     document.getElementById('lesson-prev').addEventListener('click', () => {
       if (currentIndex > 0) {
-        state.lessonId = lessons[currentIndex - 1].id;
-        renderCourse();
+        const prevId = lessons[currentIndex - 1].id;
+        if (isReading) state.readingLessonId = prevId;
+        else state.mathLessonId = prevId;
+        renderCourse(section);
         document.getElementById('content-pane').scrollTop = 0;
       }
     });
 
     document.getElementById('lesson-next').addEventListener('click', () => {
       if (currentIndex < lessons.length - 1) {
-        state.lessonId = lessons[currentIndex + 1].id;
-        renderCourse();
+        const nextId = lessons[currentIndex + 1].id;
+        if (isReading) state.readingLessonId = nextId;
+        else state.mathLessonId = nextId;
+        renderCourse(section);
         document.getElementById('content-pane').scrollTop = 0;
       } else {
-        switchTab('practice');
+        switchTab(isReading ? 'reading-practice' : 'math-practice');
       }
     });
 
     renderMath(viewRoot);
   }
 
-  /* ---------- View 2: Bluebook-Style Practice Test Arena ---------- */
-  function renderPractice() {
-    const topics = window.SAT_QUESTION_TOPICS;
-    const filtered = state.practiceTopic === 'all'
-      ? window.SAT_QUESTIONS
-      : window.SAT_QUESTIONS.filter((q) => q.topic === state.practiceTopic);
+  /* ---------- View 2: Bluebook-Style Practice Test Arena (Math & Reading) ---------- */
+  function renderPractice(section) {
+    const isReading = section === 'reading';
+    const mathTopics = window.SAT_QUESTION_TOPICS
+      .filter((t) => t.id !== 'grammar')
+      .map((t) => (t.id === 'all' ? { id: 'all', label: `All Math (${getMathQuestions().length})` } : t));
 
-    let q = filtered.find((item) => item.id === state.questionId);
+    const filtered = isReading
+      ? getReadingQuestions()
+      : (state.practiceTopic === 'all'
+          ? getMathQuestions()
+          : getMathQuestions().filter((q) => q.topic === state.practiceTopic));
+
+    const activeQId = isReading ? state.readingQuestionId : state.mathQuestionId;
+    let q = filtered.find((item) => item.id === activeQId);
     if (!q) {
       q = filtered[0];
-      state.questionId = q.id;
+      if (isReading) state.readingQuestionId = q.id;
+      else state.mathQuestionId = q.id;
       resetQuestionUi();
     }
     const qIdx = filtered.findIndex((item) => item.id === q.id);
     const isSolved = state.solvedQuestions.includes(q.id);
     const isMarked = state.markedQuestions.includes(q.id);
     const elimSet = eliminatedMap[q.id] || new Set();
-    const isGrammar = q.topic === 'grammar';
-    const hasDesmos = Array.isArray(q.desmosExpressions) && q.desmosExpressions.length > 0;
+    const isGrammar = isReading || q.topic === 'grammar';
+    const hasDesmos = !isReading && Array.isArray(q.desmosExpressions) && q.desmosExpressions.length > 0;
 
     viewRoot.innerHTML = `
       <div class="bb-shell">
         <!-- Bluebook Top Exam Header -->
         <div class="bb-header">
           <div class="bb-section-info">
-            <span class="bb-section-title">${isGrammar ? 'Section 1: Reading & Writing — Grammar' : 'Section 2, Module 2: Math'}</span>
-            <select class="bb-topic-select" id="bb-topic-select" aria-label="Filter question topic">
-              ${topics.map((t) => `
-                <option value="${t.id}" ${t.id === state.practiceTopic ? 'selected' : ''}>${t.label}</option>
-              `).join('')}
-            </select>
+            <span class="bb-section-title">${isReading ? 'Section 1: Reading & Writing — Grammar' : 'Section 2, Module 2: Math'}</span>
+            ${!isReading ? `
+              <select class="bb-topic-select" id="bb-topic-select" aria-label="Filter Math topic">
+                ${mathTopics.map((t) => `
+                  <option value="${t.id}" ${t.id === state.practiceTopic ? 'selected' : ''}>${t.label}</option>
+                `).join('')}
+              </select>
+            ` : '<span class="progress-label">Standard English Conventions</span>'}
           </div>
 
           <div class="bb-timer-box">
@@ -566,7 +636,7 @@
           </div>
 
           <div class="bb-header-tools">
-            <button class="bb-tiny-btn" id="bb-ref-trigger">Reference</button>
+            ${!isReading ? '<button class="bb-tiny-btn" id="bb-ref-trigger">Reference</button>' : ''}
           </div>
         </div>
 
@@ -670,7 +740,7 @@
 
         <!-- Sticky Bottom Bluebook Footer -->
         <div class="bb-footer">
-          <span class="bb-footer-name">SAT Desmos Practice</span>
+          <span class="bb-footer-name">${isReading ? 'SAT Reading Practice' : 'SAT Math Practice'}</span>
 
           <button class="bb-nav-trigger" id="bb-nav-trigger" aria-expanded="${navPopoverOpen}">
             <span>Question ${qIdx + 1} of ${filtered.length}</span>
@@ -685,7 +755,7 @@
           ${navPopoverOpen ? `
             <div class="bb-nav-popover" id="bb-nav-popover" role="dialog" aria-label="Question navigator">
               <div class="bb-nav-pop-head">
-                <span>Section 2, Module 2: Math Questions</span>
+                <span>${isReading ? 'Reading & Writing Questions' : 'Section 2, Module 2: Math Questions'}</span>
                 <button class="bb-tiny-btn" id="bb-nav-close">✕</button>
               </div>
               <div class="bb-nav-legend">
@@ -712,13 +782,16 @@
       </div>
     `;
 
-    // Topic dropdown
-    document.getElementById('bb-topic-select').addEventListener('change', (e) => {
-      state.practiceTopic = e.target.value;
-      navPopoverOpen = false;
-      resetQuestionUi();
-      renderPractice();
-    });
+    // Topic dropdown (Math only)
+    const topicSelect = document.getElementById('bb-topic-select');
+    if (topicSelect) {
+      topicSelect.addEventListener('change', (e) => {
+        state.practiceTopic = e.target.value;
+        navPopoverOpen = false;
+        resetQuestionUi();
+        renderPractice(section);
+      });
+    }
 
     // Timer controls
     document.getElementById('bb-timer-start').addEventListener('click', toggleTimer);
@@ -729,7 +802,8 @@
       document.getElementById('bb-timer-hide').textContent = timerHidden ? 'Show' : 'Hide';
     });
 
-    document.getElementById('bb-ref-trigger').addEventListener('click', openRefModal);
+    const refTrigger = document.getElementById('bb-ref-trigger');
+    if (refTrigger) refTrigger.addEventListener('click', openRefModal);
 
     // Mark for Review flag
     document.getElementById('bb-flag-btn').addEventListener('click', () => {
@@ -739,7 +813,7 @@
         state.markedQuestions.push(q.id);
       }
       saveState();
-      renderPractice();
+      renderPractice(section);
     });
 
     // Option Eliminator toggle & per-choice strikethrough
@@ -747,7 +821,7 @@
     if (elimToggleBtn) {
       elimToggleBtn.addEventListener('click', () => {
         elimMode = !elimMode;
-        renderPractice();
+        renderPractice(section);
       });
     }
 
@@ -757,7 +831,7 @@
         const key = btn.dataset.elim;
         if (eliminatedMap[q.id].has(key)) eliminatedMap[q.id].delete(key);
         else eliminatedMap[q.id].add(key);
-        renderPractice();
+        renderPractice(section);
       });
     });
 
@@ -766,7 +840,7 @@
       btn.addEventListener('click', () => {
         selectedChoice = btn.dataset.choice;
         answerChecked = false;
-        renderPractice();
+        renderPractice(section);
       });
     });
 
@@ -804,7 +878,7 @@
         saveState();
         updateProgressPills();
       }
-      renderPractice();
+      renderPractice(section);
     };
 
     document.getElementById('btn-check-q').addEventListener('click', doCheck);
@@ -816,7 +890,7 @@
 
     document.getElementById('btn-toggle-sol').addEventListener('click', () => {
       showSolution = !showSolution;
-      renderPractice();
+      renderPractice(section);
     });
 
     const loadQBtn = document.getElementById('btn-load-q-desmos');
@@ -829,41 +903,46 @@
     // Bottom Navigator Popover
     document.getElementById('bb-nav-trigger').addEventListener('click', () => {
       navPopoverOpen = !navPopoverOpen;
-      renderPractice();
+      renderPractice(section);
     });
 
     const navClose = document.getElementById('bb-nav-close');
     if (navClose) {
       navClose.addEventListener('click', () => {
         navPopoverOpen = false;
-        renderPractice();
+        renderPractice(section);
       });
     }
 
     viewRoot.querySelectorAll('[data-qid]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        state.questionId = btn.dataset.qid;
+        if (isReading) state.readingQuestionId = btn.dataset.qid;
+        else state.mathQuestionId = btn.dataset.qid;
         navPopoverOpen = false;
         resetQuestionUi();
-        renderPractice();
+        renderPractice(section);
       });
     });
 
     document.getElementById('q-prev').addEventListener('click', () => {
       if (qIdx > 0) {
-        state.questionId = filtered[qIdx - 1].id;
+        const prevId = filtered[qIdx - 1].id;
+        if (isReading) state.readingQuestionId = prevId;
+        else state.mathQuestionId = prevId;
         navPopoverOpen = false;
         resetQuestionUi();
-        renderPractice();
+        renderPractice(section);
       }
     });
 
     document.getElementById('q-next').addEventListener('click', () => {
       if (qIdx < filtered.length - 1) {
-        state.questionId = filtered[qIdx + 1].id;
+        const nextId = filtered[qIdx + 1].id;
+        if (isReading) state.readingQuestionId = nextId;
+        else state.mathQuestionId = nextId;
         navPopoverOpen = false;
         resetQuestionUi();
-        renderPractice();
+        renderPractice(section);
       }
     });
 
@@ -948,9 +1027,9 @@
 
     document.getElementById('btn-geo-practice').addEventListener('click', () => {
       state.practiceTopic = 'geometry';
-      state.questionId = 'q20';
+      state.mathQuestionId = 'q20';
       resetQuestionUi();
-      switchTab('practice');
+      switchTab('math-practice');
     });
 
     renderMath(viewRoot);
@@ -1033,9 +1112,13 @@
   /* ---------- Master Render ---------- */
   function renderView() {
     updateProgressPills();
-    contentPaneEl.classList.toggle('bb-mode', state.tab === 'practice');
-    if (state.tab === 'course') renderCourse();
-    else if (state.tab === 'practice') renderPractice();
+    syncCalcVisibility();
+    const isPracticeTab = state.tab === 'math-practice' || state.tab === 'reading-practice';
+    contentPaneEl.classList.toggle('bb-mode', isPracticeTab);
+    if (state.tab === 'math-course') renderCourse('math');
+    else if (state.tab === 'reading-course') renderCourse('reading');
+    else if (state.tab === 'math-practice') renderPractice('math');
+    else if (state.tab === 'reading-practice') renderPractice('reading');
     else if (state.tab === 'geometry') renderGeometry();
     else renderCheatSheet();
   }
