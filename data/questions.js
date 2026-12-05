@@ -5,13 +5,14 @@
    ========================================================================== */
 
 window.SAT_QUESTION_TOPICS = [
-  { id: 'all', label: 'All (28)' },
+  { id: 'all', label: 'All (38)' },
   { id: 'equations', label: 'Equations & Systems' },
   { id: 'sliders', label: 'Sliders & Constants' },
   { id: 'regression', label: 'Regression (~)' },
   { id: 'stats', label: 'Stats, Percents & Circles' },
   { id: 'bosses', label: 'Super Hard Bosses' },
-  { id: 'geometry', label: 'Advanced Geometry' }
+  { id: 'geometry', label: 'Advanced Geometry' },
+  { id: 'grammar', label: 'Grammar Rules (R&W)' }
 ];
 
 window.SAT_QUESTIONS = [
@@ -708,6 +709,249 @@ window.SAT_QUESTIONS = [
     ],
     byHand: 'Multiply both sides by \\((x - 2)(x + 1)\\): \\(11x - 1 = a(x + 1) + b(x - 2)\\). Plug \\(x = 2 \\implies 21 = 3a \\implies a = 7\\); plug \\(x = -1 \\implies -12 = -3b \\implies b = 4\\). Product \\(ab = 28\\).',
     trap: 'Putting <code>2</code> or <code>-1</code> inside <code>x1</code> causes a divide-by-zero error — always pick clean numbers that avoid the excluded values!'
+  },
+
+  /* ===================== GRAMMAR RULES (R&W CONVENTIONS) ===================== */
+  {
+    id: 'q29',
+    topic: 'grammar',
+    difficulty: 'Hard',
+    type: 'mcq',
+    method: 'hand',
+    methodLabel: 'Sentence Boundaries',
+    stem: 'In 1962, marine biologist Rachel Carson published <em>Silent Spring</em>, a groundbreaking investigation of synthetic pesticides that galvanized the modern environmental ______ despite fierce opposition from chemical manufacturers, the book ultimately prompted the creation of the US Environmental Protection Agency.<br><br>Which choice completes the text so that it conforms to the conventions of Standard English?',
+    choices: [
+      { key: 'A', text: 'movement,' },
+      { key: 'B', text: 'movement;' },
+      { key: 'C', text: 'movement and' },
+      { key: 'D', text: 'movement' }
+    ],
+    correctChoice: 'B',
+    desmosSteps: [
+      'Check both sides of the blank: Left side is a complete sentence (IC), and Right side ("despite fierce opposition..., the book ultimately prompted...") is ALSO a complete sentence (IC).',
+      'Only 4 punctuation marks legally join IC + IC: period, semicolon, <code>, FANBOYS</code>, or colon.',
+      'Choice <strong>B (movement;)</strong> cleanly joins the two independent clauses!'
+    ],
+    desmosExpressions: [],
+    byHand: 'A is a comma splice, C is missing a comma before <code>and</code> (since "the book" is a new subject), and D is a fused run-on sentence.',
+    trap: 'Choice C (<code>movement and</code>) looks smooth when read fast, but <code>and</code> WITHOUT a comma can NEVER join two independent clauses!'
+  },
+  {
+    id: 'q30',
+    topic: 'grammar',
+    difficulty: 'Hard',
+    type: 'mcq',
+    method: 'hand',
+    methodLabel: 'Sentence Boundaries',
+    stem: 'Early astronomers assumed that Venus rotated in the same direction as Earth ______ radar measurements in the 1960s revealed that Venus actually spins backward on its axis.<br><br>Which choice completes the text so that it conforms to the conventions of Standard English?',
+    choices: [
+      { key: 'A', text: '; however,' },
+      { key: 'B', text: ', however,' },
+      { key: 'C', text: ', however' },
+      { key: 'D', text: 'however,' }
+    ],
+    correctChoice: 'A',
+    desmosSteps: [
+      'Left side ("Early astronomers assumed...") = complete sentence (IC). Right side ("radar measurements... revealed...") = complete sentence (IC).',
+      '<code>however</code> is a conjunctive adverb — NOT a FANBOYS conjunction — so a comma before it creates a comma splice.',
+      'Use a semicolon before and a comma after: <strong>; however,</strong> (Choice A).'
+    ],
+    desmosExpressions: [],
+    byHand: '<code>IC; however, IC</code> is the only legal boundary here.',
+    trap: 'Choice B (<code>, however,</code>) is the #1 most common comma splice trap on the SAT!'
+  },
+  {
+    id: 'q31',
+    topic: 'grammar',
+    difficulty: 'Medium',
+    type: 'mcq',
+    method: 'hand',
+    methodLabel: 'Title + Name Commas',
+    stem: 'Working at the Imperial Sugar Cane Institute in the 1930s, Indian ______ bred hardy sugarcane hybrids well suited to the country\'s climate.<br><br>Which choice completes the text so that it conforms to the conventions of Standard English?',
+    choices: [
+      { key: 'A', text: 'botanist, Janaki Ammal,' },
+      { key: 'B', text: 'botanist Janaki Ammal' },
+      { key: 'C', text: 'botanist Janaki Ammal,' },
+      { key: 'D', text: 'botanist, Janaki Ammal' }
+    ],
+    correctChoice: 'B',
+    desmosSteps: [
+      'Spot the pattern: job title / nationality directly before a person\'s name (<code>Indian botanist Janaki Ammal</code>).',
+      'Title + Name takes <strong>ZERO commas</strong> — the name is essential to identify which Indian botanist!',
+      'Choice <strong>B (botanist Janaki Ammal)</strong> keeps it clean and never splits the subject from the verb <code>bred</code>.'
+    ],
+    desmosExpressions: [],
+    byHand: 'Never surround an essential name after a title with commas, and never drop a single comma between a subject and its verb (eliminating C).',
+    trap: 'Choice A feels "fancy" because of the extra commas, but on the Digital SAT Title + Name is almost always comma-free.'
+  },
+  {
+    id: 'q32',
+    topic: 'grammar',
+    difficulty: 'Hard',
+    type: 'mcq',
+    method: 'hand',
+    methodLabel: 'Colons (:)',
+    stem: 'Neuroscientist May-Britt Moser and her colleagues made a discovery that reshaped modern ______ specialized "grid cells" in the brain form an internal coordinate system for navigation.<br><br>Which choice completes the text so that it conforms to the conventions of Standard English?',
+    choices: [
+      { key: 'A', text: 'neuroscience,' },
+      { key: 'B', text: 'neuroscience' },
+      { key: 'C', text: 'neuroscience:' },
+      { key: 'D', text: 'neuroscience, that' }
+    ],
+    correctChoice: 'C',
+    desmosSteps: [
+      'Check the left side: "Neuroscientist May-Britt Moser and her colleagues made a discovery that reshaped modern neuroscience" → Complete sentence (IC)!',
+      'Check the right side: it explains exactly what that discovery is.',
+      'A colon (<strong>Choice C: neuroscience:</strong>) cleanly introduces an explanation after a complete sentence.'
+    ],
+    desmosExpressions: [],
+    byHand: 'A is a comma splice, B is a fused sentence, and D breaks the clause structure with <code>, that</code>.',
+    trap: 'Always verify that everything BEFORE the colon can stand alone as a full sentence.'
+  },
+  {
+    id: 'q33',
+    topic: 'grammar',
+    difficulty: 'Medium',
+    type: 'mcq',
+    method: 'hand',
+    methodLabel: 'Subject–Verb Agreement',
+    stem: 'Such iconic French recipes, described in surprisingly brief detail in Auguste Escoffier\'s 1903 cookbook <em>Le Guide Culinaire</em>, ______ the classical cuisine the chef sought to preserve.<br><br>Which choice completes the text so that it conforms to the conventions of Standard English?',
+    choices: [
+      { key: 'A', text: 'epitomize' },
+      { key: 'B', text: 'epitomizes' },
+      { key: 'C', text: 'has epitomized' },
+      { key: 'D', text: 'was epitomizing' }
+    ],
+    correctChoice: 'A',
+    desmosSteps: [
+      'Cross out everything between the two commas: "Such iconic French <strong>recipes</strong> ______ the classical cuisine..."',
+      'The true subject is <strong>recipes</strong> (plural) → needs a plural verb.',
+      '3-to-1 Cheat Code: B, C, and D are all singular; <strong>A (epitomize)</strong> is the ONLY plural verb!'
+    ],
+    desmosExpressions: [],
+    byHand: 'Plural subject (<code>recipes</code>) matches plural verb (<code>epitomize</code>).',
+    trap: 'Don\'t match the verb to the singular book title right before the comma!'
+  },
+  {
+    id: 'q34',
+    topic: 'grammar',
+    difficulty: 'Hard',
+    type: 'mcq',
+    method: 'hand',
+    methodLabel: 'Subject–Verb Agreement',
+    stem: 'Each of the ceramic vessels recovered from the submerged Roman shipwreck ______ faint chemical traces of olive oil and fermented fish sauce.<br><br>Which choice completes the text so that it conforms to the conventions of Standard English?',
+    choices: [
+      { key: 'A', text: 'contain' },
+      { key: 'B', text: 'contains' },
+      { key: 'C', text: 'have contained' },
+      { key: 'D', text: 'are containing' }
+    ],
+    correctChoice: 'B',
+    desmosSteps: [
+      'Cross out the prepositional phrase: "<strong>Each</strong> ~~of the ceramic vessels recovered from the submerged Roman shipwreck~~ ______..."',
+      '<code>Each</code> is ALWAYS <strong>singular</strong>!',
+      '3-to-1 Cheat Code: A, C, and D are plural; <strong>B (contains)</strong> is the ONLY singular verb!'
+    ],
+    desmosExpressions: [],
+    byHand: '<code>Each</code>, <code>every</code>, <code>either</code>, and <code>neither</code> always take singular verbs.',
+    trap: 'The plural noun <code>vessels</code> is buried inside <code>of the ceramic vessels</code> — ignore prepositional phrases!'
+  },
+  {
+    id: 'q35',
+    topic: 'grammar',
+    difficulty: 'Hard',
+    type: 'mcq',
+    method: 'hand',
+    methodLabel: 'Verb Form (-ing Trap)',
+    stem: 'Completed in 1937 after four years of construction across one of the windiest straits in the world, the Golden Gate Bridge ______ more than 80,000 miles of steel wire in its two main cables.<br><br>Which choice completes the text so that it conforms to the conventions of Standard English?',
+    choices: [
+      { key: 'A', text: 'incorporating' },
+      { key: 'B', text: 'to incorporate' },
+      { key: 'C', text: 'incorporates' },
+      { key: 'D', text: 'having incorporated' }
+    ],
+    correctChoice: 'C',
+    desmosSteps: [
+      'Find the main subject: <strong>the Golden Gate Bridge</strong>.',
+      'Check if there is a main verb anywhere else in the sentence — there isn\'t! ("Completed in 1937..." is just an opening modifier.)',
+      'Only <strong>C (incorporates)</strong> is a finite main verb; A, B, and D all create sentence fragments.'
+    ],
+    desmosExpressions: [],
+    byHand: 'Every independent clause requires a finite verb — never an isolated <code>-ing</code> participle or <code>to + verb</code>.',
+    trap: 'Because "Completed" looks like a past-tense verb, people think the sentence already has a main verb — it doesn\'t!'
+  },
+  {
+    id: 'q36',
+    topic: 'grammar',
+    difficulty: 'Hard',
+    type: 'mcq',
+    method: 'hand',
+    methodLabel: 'Dangling Modifiers',
+    stem: 'Widely admired for her vivid self-portraits that blended Mexican folk imagery with surrealism, ______<br><br>Which choice completes the text so that it conforms to the conventions of Standard English?',
+    choices: [
+      { key: 'A', text: 'the paintings of Frida Kahlo continue to draw record crowds worldwide.' },
+      { key: 'B', text: 'record crowds worldwide continue to admire Frida Kahlo\'s paintings.' },
+      { key: 'C', text: 'Frida Kahlo created works that continue to draw record crowds worldwide.' },
+      { key: 'D', text: 'museum exhibitions featuring Frida Kahlo\'s work draw record crowds worldwide.' }
+    ],
+    correctChoice: 'C',
+    desmosSteps: [
+      'Read the opening modifier: "Widely admired for <em>her</em> vivid self-portraits..." — ask <strong>WHO</strong> is being described?',
+      'Answer: <strong>Frida Kahlo</strong> (a person — NOT paintings, NOT crowds, NOT exhibitions!).',
+      'Only <strong>Choice C</strong> puts <strong>Frida Kahlo</strong> immediately after the comma.'
+    ],
+    desmosExpressions: [],
+    byHand: 'The noun right after the comma must be the exact subject modified by the opening phrase.',
+    trap: 'Choices A and D mention Frida Kahlo later, but their subjects are <code>paintings</code> and <code>exhibitions</code> — dangling modifiers!'
+  },
+  {
+    id: 'q37',
+    topic: 'grammar',
+    difficulty: 'Medium',
+    type: 'mcq',
+    method: 'hand',
+    methodLabel: 'Matching Dashes',
+    stem: 'The James Webb Space Telescope—launched on Christmas Day in 2021 to observe the earliest galaxies in the ______ orbits the Sun roughly one million miles from Earth.<br><br>Which choice completes the text so that it conforms to the conventions of Standard English?',
+    choices: [
+      { key: 'A', text: 'universe,' },
+      { key: 'B', text: 'universe—' },
+      { key: 'C', text: 'universe;' },
+      { key: 'D', text: 'universe' }
+    ],
+    correctChoice: 'B',
+    desmosSteps: [
+      'Spot the opening em-dash right after <code>Telescope—</code>.',
+      'Nonessential interrupting phrases MUST close with the exact same punctuation mark they opened with.',
+      'Pair dash with dash: <strong>B (universe—)</strong>!'
+    ],
+    desmosExpressions: [],
+    byHand: 'Cross-out check: "The James Webb Space Telescope orbits the Sun roughly one million miles from Earth." Complete sentence!',
+    trap: 'Never mix a dash with a comma (Choice A) or semicolon (Choice C).'
+  },
+  {
+    id: 'q38',
+    topic: 'grammar',
+    difficulty: 'Hard',
+    type: 'mcq',
+    method: 'hand',
+    methodLabel: 'Possessive Apostrophes',
+    stem: 'After comparing tree-ring data from twelve ancient bristlecone pines, the ______ showed that a severe drought struck the region in the ninth century.<br><br>Which choice completes the text so that it conforms to the conventions of Standard English?',
+    choices: [
+      { key: 'A', text: 'researchers\' findings' },
+      { key: 'B', text: 'researchers findings\'' },
+      { key: 'C', text: 'researchers findings' },
+      { key: 'D', text: 'researcher\'s finding\'s' }
+    ],
+    correctChoice: 'A',
+    desmosSteps: [
+      'Check ownership: the <code>findings</code> belong to the <code>researchers</code> (plural) → needs plural possessive <strong>researchers\'</strong>.',
+      'Check the word after the blank: <code>showed</code> is a <strong>verb</strong>, so <code>findings</code> does NOT own anything and takes NO apostrophe!',
+      'Only <strong>Choice A (researchers\' findings)</strong> gets both words right.'
+    ],
+    desmosExpressions: [],
+    byHand: 'Plural noun ending in s + possession = <code>s\'</code>. Noun followed by a verb = no apostrophe.',
+    trap: 'Watch out for Choice D adding an apostrophe onto <code>finding\'s</code> right before a verb!'
   }
 ];
+
 

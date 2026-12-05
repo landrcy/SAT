@@ -9,7 +9,8 @@ window.SAT_UNITS = [
   { id: 'u2', label: 'Unit 2: Quadratics & Sliders' },
   { id: 'u3', label: 'Unit 3: Regression (~) Superpower' },
   { id: 'u4', label: 'Unit 4: Stats, Percents & Circles' },
-  { id: 'u5', label: 'Unit 5: Super Hard M2 Bosses' }
+  { id: 'u5', label: 'Unit 5: Super Hard M2 Bosses' },
+  { id: 'u6', label: 'Unit 6: Grammar Rules (R&W)' }
 ];
 
 window.SAT_LESSONS = [
@@ -707,5 +708,204 @@ window.SAT_LESSONS = [
       answer: '2',
       hint: 'Use x1 = [2, 4, 5, 6] and run (7x1 + 11)/((x1 + 1)(x1 + 3)) ~ a/(x1 + 1) + b/(x1 + 3) → a = 2, b = 5.'
     }
+  },
+
+  /* ======================= UNIT 6: GRAMMAR RULES (R&W) ======================= */
+  {
+    id: 'l20',
+    unit: 'u6',
+    num: 20,
+    title: 'Sentence Boundaries (IC + IC)',
+    method: 'hand',
+    methodLabel: 'Grammar Rule #1',
+    summary: 'The #1 most tested Digital SAT grammar rule: know the only 4 legal ways to join two complete sentences (Independent Clauses).',
+    workedExample: {
+      tag: 'Worked SAT Grammar Example',
+      prompt: 'Rachel Carson published <em>Silent Spring</em>, which galvanized the modern environmental ______ despite fierce opposition, the book prompted the creation of the EPA.<br><strong>A)</strong> movement, &nbsp; <strong>B)</strong> movement; &nbsp; <strong>C)</strong> movement and &nbsp; <strong>D)</strong> movement',
+      answer: 'B — movement;',
+      walkthrough: 'Both sides of the blank are complete sentences (IC + IC). A comma alone (A) is a comma splice, <code>and</code> without a comma (C) is a run-on, and nothing (D) is fused. Only a semicolon (<strong>B</strong>) legally joins IC + IC!'
+    },
+    steps: [
+      '<strong>4 legal ways to join IC + IC:</strong> <code>IC. IC</code> (period) · <code>IC; IC</code> (semicolon) · <code>IC, FANBOYS IC</code> (comma + <em>for, and, nor, but, or, yet, so</em>) · <code>IC: IC</code> (colon when 2nd explains 1st).',
+      '<strong>3 illegal traps:</strong> <code>IC, IC</code> (comma splice) · <code>IC and IC</code> (missing comma before FANBOYS with a new subject!) · <code>IC, however, IC</code> (needs <code>; however,</code>).',
+      '<strong>Cheat Code:</strong> If two choices are identical except one has a period (<code>.</code>) and one has a semicolon (<code>;</code>), <strong>eliminate both</strong> — they do the exact same job!'
+    ],
+    desmosPreview: [],
+    desmosExpressions: [],
+    trap: '<strong>Watch for conjunctive adverbs:</strong> <code>however</code>, <code>therefore</code>, and <code>moreover</code> are NOT FANBOYS! Joining two full sentences with <code>, however,</code> is always a comma splice — it must be <code>; however,</code> or <code>. However,</code>.',
+    quickCheck: {
+      prompt: 'Which choice is legal between two complete sentences? Type <code>A</code>, <code>B</code>, <code>C</code>, or <code>D</code>:<br><strong>A)</strong> , however, &nbsp; <strong>B)</strong> ; however, &nbsp; <strong>C)</strong> and &nbsp; <strong>D)</strong> ,',
+      answer: 'B',
+      hint: 'Only a semicolon before "however" legally joins two independent clauses!'
+    }
+  },
+  {
+    id: 'l21',
+    unit: 'u6',
+    num: 21,
+    title: 'Nonessential Clauses & Title + Name',
+    method: 'hand',
+    methodLabel: 'Grammar Rule #2',
+    summary: 'Match pairs of commas/dashes around removable info, never split subject from verb with a single comma, and keep Title + Name comma-free.',
+    workedExample: {
+      tag: 'Worked SAT Grammar Example',
+      prompt: 'Working in the 1930s, Indian ______ bred hardy sugarcane hybrids well suited to the country\'s climate.<br><strong>A)</strong> botanist, Janaki Ammal, &nbsp; <strong>B)</strong> botanist Janaki Ammal &nbsp; <strong>C)</strong> botanist Janaki Ammal, &nbsp; <strong>D)</strong> botanist, Janaki Ammal',
+      answer: 'B — botanist Janaki Ammal',
+      walkthrough: 'When a job title sits directly before a name (<code>Indian botanist Janaki Ammal</code>), use <strong>NO commas</strong>! Putting commas around the name implies there was only one Indian botanist.'
+    },
+    steps: [
+      '<strong>The Cross-Out Test:</strong> If you can cross out a middle phrase and the sentence still works, wrap it in a <strong>matching pair</strong>: <code>, ... ,</code> OR <code>— ... —</code> OR <code>( ... )</code>. Never mix a dash with a comma!',
+      '<strong>Title + Name = NO commas:</strong> <em>"Marine biologist Rachel Carson published..."</em> (not <em>"Marine biologist, Rachel Carson, published..."</em>).',
+      '<strong>Forbidden single commas:</strong> Never drop a lone comma between a <strong>subject and its verb</strong>, or right after <code>that</code>, <code>such as</code>, or a preposition.'
+    ],
+    desmosPreview: [],
+    desmosExpressions: [],
+    trap: '<strong>Dash + Comma mismatch:</strong> If an interrupting phrase opens with a dash (<code>—</code>), scan immediately for the choice that closes it with a matching dash (<code>—</code>)!',
+    quickCheck: {
+      prompt: 'The James Webb Telescope—launched in 2021 to study early ______ orbits the Sun. Pick <code>A</code> (galaxies,) or <code>B</code> (galaxies—).',
+      answer: 'B',
+      hint: 'It opened with a dash (—), so it MUST close with a matching dash (—)!'
+    }
+  },
+  {
+    id: 'l22',
+    unit: 'u6',
+    num: 22,
+    title: 'Colons (:) & Single Dashes (—)',
+    method: 'hand',
+    methodLabel: 'Grammar Rule #3',
+    summary: 'A colon or single dash introduces an explanation, definition, or list — and the part BEFORE it must be a complete sentence.',
+    workedExample: {
+      tag: 'Worked SAT Grammar Example',
+      prompt: 'Neuroscientists made a discovery that reshaped modern ______ specialized "grid cells" act as an internal GPS.<br><strong>A)</strong> neuroscience, &nbsp; <strong>B)</strong> neuroscience &nbsp; <strong>C)</strong> neuroscience: &nbsp; <strong>D)</strong> neuroscience, that',
+      answer: 'C — neuroscience:',
+      walkthrough: 'Everything before the blank is a full sentence (IC), and everything after explains what that discovery was → <strong>colon (:)</strong>!'
+    },
+    steps: [
+      '<strong>Left-Side Rule:</strong> Check everything BEFORE the colon (or single dash). It MUST be a complete sentence (Independent Clause) that can stand alone.',
+      '<strong>Right-Side Rule:</strong> Everything AFTER can be a single word, a list, a phrase, or a full sentence that explains or elaborates the first part.',
+      '<strong>Instant Elimination:</strong> NEVER place a colon right after <code>such as</code>, <code>including</code>, <code>like</code>, <code>is/are</code>, or a preposition (<code>of:</code>, <code>with:</code>).'
+    ],
+    desmosPreview: [],
+    desmosExpressions: [],
+    trap: '<strong>"Such as:" is ALWAYS wrong!</strong> The words <code>such as</code> already introduce the list, so adding a colon or comma right after <code>such as</code> breaks the sentence.',
+    quickCheck: {
+      prompt: 'Which is grammatically correct? Type <code>A</code> or <code>B</code>:<br><strong>A)</strong> The kit includes three tools: a wrench, pliers, and tape.<br><strong>B)</strong> The kit includes: a wrench, pliers, and tape.',
+      answer: 'A',
+      hint: '"The kit includes" is NOT a complete sentence, so B fails the Left-Side Rule!'
+    }
+  },
+  {
+    id: 'l23',
+    unit: 'u6',
+    num: 23,
+    title: 'Subject–Verb Agreement (3-to-1 Code)',
+    method: 'hand',
+    methodLabel: 'Grammar Rule #4',
+    summary: 'Cross out all prepositional phrases and comma-hugged modifiers between the subject and verb — and use the 3-to-1 singular/plural cheat code.',
+    workedExample: {
+      tag: 'Worked SAT Grammar Example',
+      prompt: 'Such iconic French <strong>recipes</strong>, described in brief detail in <em>Le Guide Culinaire</em>, ______ classical Victorian cuisine.<br><strong>A)</strong> epitomize &nbsp; <strong>B)</strong> has epitomized &nbsp; <strong>C)</strong> epitomizes &nbsp; <strong>D)</strong> was epitomizing',
+      answer: 'A — epitomize',
+      walkthrough: 'Cross out everything between the commas: <em>"Such iconic French <strong>recipes</strong> ______..."</em> Plural subject → plural verb. Notice B, C, and D are all singular and <strong>A</strong> is the ONLY plural choice!'
+    },
+    steps: [
+      '<strong>Cross out the noise:</strong> Ignore prepositional phrases (<code>of the...</code>, <code>in the...</code>, <code>with...</code>) and nonessential clauses between commas.',
+      '<strong>Match number:</strong> Singular verbs usually end in <strong>-s</strong> (<em>runs, has, is</em>); plural verbs drop the -s (<em>run, have, are</em>).',
+      '<strong>3-to-1 Cheat Code:</strong> When 3 choices are singular and 1 is plural (or 3 plural / 1 singular), the odd one out is almost always right — just confirm the subject!'
+    ],
+    desmosPreview: [],
+    desmosExpressions: [],
+    trap: '<strong>Tricky singular subjects:</strong> <code>Each</code>, <code>every</code>, <code>either</code>, <code>neither</code>, <code>everyone</code>, and <code>the number of</code> are ALL <strong>singular</strong> (<em>"Each of the vessels <strong>contains</strong>..."</em>).',
+    quickCheck: {
+      prompt: 'Each of the ancient ceramic vessels recovered from the shipwreck ______ traces of olive oil. Type <code>A</code> (contain) or <code>B</code> (contains).',
+      answer: 'B',
+      hint: 'Cross out "of the ancient ceramic vessels..." — the true subject is "Each" (singular)!'
+    }
+  },
+  {
+    id: 'l24',
+    unit: 'u6',
+    num: 24,
+    title: 'Verb Form (-ing Trap) & Tense',
+    method: 'hand',
+    methodLabel: 'Grammar Rule #5',
+    summary: 'Every independent clause needs a real (finite) main verb — not just an -ing participle or "to + verb" — and its tense must match time clues.',
+    workedExample: {
+      tag: 'Worked SAT Grammar Example',
+      prompt: 'Completed in 1937 after four years of construction, the Golden Gate Bridge ______ more than 80,000 miles of steel wire.<br><strong>A)</strong> incorporating &nbsp; <strong>B)</strong> to incorporate &nbsp; <strong>C)</strong> incorporates &nbsp; <strong>D)</strong> having incorporated',
+      answer: 'C — incorporates',
+      walkthrough: 'The subject is <em>"the Golden Gate Bridge"</em> and there is NO other main verb in the sentence! Choices A, B, and D are all non-finite forms that create fragments — only <strong>C (incorporates)</strong> is a main verb.'
+    },
+    steps: [
+      '<strong>Check if the clause already has a main verb:</strong> If it has NO main verb yet, you MUST pick a finite verb (like <code>incorporates</code>, <code>designed</code>, <code>has built</code>) — eliminate <code>-ing</code> and <code>to + verb</code>!',
+      '<strong>If it ALREADY has a main verb:</strong> Then an <code>-ing</code> participle (or <code>which + verb</code>) is often needed so you don\'t accidentally create two main verbs with no conjunction.',
+      '<strong>Match time clues:</strong> Specific past date (<code>In 1920</code>) → simple past; ongoing general fact → present; <code>since 2010</code> → <code>has/have + past participle</code>.'
+    ],
+    desmosPreview: [],
+    desmosExpressions: [],
+    trap: '<strong>The "-ing" Fragment Trap:</strong> Words ending in <code>-ing</code> (without <code>is/are/was/were</code> in front) can NEVER act as the main verb of a sentence!',
+    quickCheck: {
+      prompt: 'The architect, celebrated worldwide for her minimalist museums, ______ a new civic center in 2024. Type <code>A</code> (designing) or <code>B</code> (designed).',
+      answer: 'B',
+      hint: 'Cross out the middle phrase: "The architect ______ a new civic center in 2024" needs a real main verb!'
+    }
+  },
+  {
+    id: 'l25',
+    unit: 'u6',
+    num: 25,
+    title: 'Dangling & Misplaced Modifiers',
+    method: 'hand',
+    methodLabel: 'Grammar Rule #6',
+    summary: 'Whenever a sentence opens with a descriptive phrase + comma, the VERY NEXT NOUN must be the exact person or thing being described.',
+    workedExample: {
+      tag: 'Worked SAT Grammar Example',
+      prompt: 'Widely admired for her vivid self-portraits, ______<br><strong>A)</strong> the paintings of Frida Kahlo draw record crowds.<br><strong>B)</strong> Frida Kahlo created works that draw record crowds.',
+      answer: 'B — Frida Kahlo created...',
+      walkthrough: 'Who is "widely admired for <em>her</em> vivid self-portraits"? <strong>Frida Kahlo</strong> — NOT "the paintings"! So <strong>Frida Kahlo</strong> must appear immediately after the comma.'
+    },
+    steps: [
+      '<strong>Spot the trigger:</strong> An opening phrase (often starting with an <code>-ed</code> or <code>-ing</code> word, like <em>"Known for..."</em>, <em>"Walking along..."</em>, or <em>"Originally built in 1890,"</em>) followed by a comma and a blank.',
+      '<strong>Ask "WHO or WHAT?":</strong> Ask who/what the opening phrase describes.',
+      '<strong>Check the first 2–3 words of each choice:</strong> Eliminate every choice that doesn\'t start with that EXACT person or thing (watch out for possessive traps like <em>"Frida Kahlo\'s paintings"</em> — the noun there is <em>paintings</em>, not Kahlo!).'
+    ],
+    desmosPreview: [],
+    desmosExpressions: [],
+    trap: '<strong>The Possessive Trap:</strong> <em>"Frida Kahlo\'s paintings"</em> makes <strong>paintings</strong> the subject, NOT Frida Kahlo! Always look at the actual noun, not the possessive owner before it.',
+    quickCheck: {
+      prompt: 'Having orbited Mars for over a decade, ______. Pick <code>A</code> (the rover\'s cameras captured...) or <code>B</code> (the spacecraft transmitted...).',
+      answer: 'B',
+      hint: 'What orbited Mars? The spacecraft — not the rover\'s cameras!'
+    }
+  },
+  {
+    id: 'l26',
+    unit: 'u6',
+    num: 26,
+    title: 'Pronouns & Possessive Apostrophes',
+    method: 'hand',
+    methodLabel: 'Grammar Rule #7',
+    summary: 'Match singular/plural pronouns to the true noun, keep contractions (it\'s) separate from possessives (its), and check if the next word is a noun or verb.',
+    workedExample: {
+      tag: 'Worked SAT Grammar Example',
+      prompt: 'After analyzing twelve ancient pines, the ______ showed a severe ninth-century drought.<br><strong>A)</strong> researchers\' findings &nbsp; <strong>B)</strong> researchers findings\' &nbsp; <strong>C)</strong> researchers findings &nbsp; <strong>D)</strong> researcher\'s finding\'s',
+      answer: 'A — researchers\' findings',
+      walkthrough: 'The findings belong to multiple researchers → plural possessive <code>researchers\'</code>. The word after <code>findings</code> is a verb (<code>showed</code>), so <code>findings</code> takes NO apostrophe!'
+    },
+    steps: [
+      '<strong>Contraction test:</strong> Always expand <code>it\'s</code> → <em>it is</em>, <code>they\'re</code> → <em>they are</em>, <code>who\'s</code> → <em>who is</em>. If it sounds wrong expanded, use the no-apostrophe possessive (<code>its</code>, <code>their</code>, <code>whose</code>)!',
+      '<strong>Singular vs. Plural Possessive:</strong> 1 owner → <code>\'s</code> (<em>scientist\'s</em>). 2+ owners ending in s → <code>s\'</code> (<em>scientists\'</em>).',
+      '<strong>Noun vs. Verb Test:</strong> If the next word is a <strong>noun</strong> being owned (<em>scientists\' data</em>), use an apostrophe. If the next word is a <strong>verb</strong> (<em>scientists found</em>), NO apostrophe!'
+    ],
+    desmosPreview: [],
+    desmosExpressions: [],
+    trap: '<strong>Collective nouns are singular:</strong> <em>"The <strong>committee</strong> of scientists released <strong>its</strong> report"</em> — ignore <code>of scientists</code>; <code>committee</code> is singular so use <code>its</code>, not <code>their</code>!',
+    quickCheck: {
+      prompt: 'The orchestra tuned ______ instruments before the curtain rose. Type <code>A</code> (its) or <code>B</code> (it\'s).',
+      answer: 'A',
+      hint: '"it\'s" means "it is" — you want the possessive "its" (no apostrophe)!'
+    }
   }
 ];
+

@@ -393,7 +393,7 @@
             </div>
           ` : ''}
 
-          <div class="section-label">Step-by-Step Desmos Move</div>
+          <div class="section-label">${lesson.unit === 'u6' ? 'Key Grammar Rules' : 'Step-by-Step Desmos Move'}</div>
           <ol class="steps-list">
             ${lesson.steps.map((s, idx) => `
               <li class="step-item">
@@ -403,25 +403,27 @@
             `).join('')}
           </ol>
 
-          <div class="desmos-code-box">
-            <div class="desmos-code-header">
-              <span class="section-label" style="margin:0;">Exact Desmos Lines</span>
-              <button class="btn btn-primary btn-sm" id="btn-load-lesson-desmos">Load Example into Desmos →</button>
+          ${lesson.desmosPreview && lesson.desmosPreview.length ? `
+            <div class="desmos-code-box">
+              <div class="desmos-code-header">
+                <span class="section-label" style="margin:0;">Exact Desmos Lines</span>
+                <button class="btn btn-primary btn-sm" id="btn-load-lesson-desmos">Load Example into Desmos →</button>
+              </div>
+              <div class="desmos-lines">
+                ${lesson.desmosPreview.map((line, i) => `
+                  <div class="desmos-line">
+                    <span class="desmos-line-idx">${i + 1}</span>
+                    <span>${line}</span>
+                  </div>
+                `).join('')}
+              </div>
             </div>
-            <div class="desmos-lines">
-              ${lesson.desmosPreview.map((line, i) => `
-                <div class="desmos-line">
-                  <span class="desmos-line-idx">${i + 1}</span>
-                  <span>${line}</span>
-                </div>
-              `).join('')}
-            </div>
-          </div>
+          ` : ''}
 
           <div class="callout callout-warn">${lesson.trap}</div>
 
           <div class="quick-check">
-            <div class="section-label" style="margin-top:0;">Quick Check (Try It in Desmos!)</div>
+            <div class="section-label" style="margin-top:0;">${lesson.unit === 'u6' ? 'Quick Check' : 'Quick Check (Try It in Desmos!)'}</div>
             <p class="qc-prompt">${lesson.quickCheck.prompt}</p>
             <div class="qc-input-row">
               <input type="text" class="text-input" id="qc-input" placeholder="Your answer..." autocomplete="off" />
@@ -434,7 +436,7 @@
           <div class="lesson-nav-footer">
             <button class="btn btn-secondary" id="lesson-prev" ${currentIndex === 0 ? 'disabled' : ''}>← Previous</button>
             <button class="btn btn-primary" id="lesson-next">
-              ${currentIndex < lessons.length - 1 ? 'Next Lesson →' : 'Go to Practice Arena →'}
+              ${currentIndex < lessons.length - 1 ? 'Next Lesson →' : 'Go to Practice →'}
             </button>
           </div>
         </article>
@@ -459,10 +461,13 @@
       });
     });
 
-    // Load into Desmos
-    document.getElementById('btn-load-lesson-desmos').addEventListener('click', () => {
-      loadIntoDesmos(lesson.desmosExpressions, `Lesson ${lesson.num}`);
-    });
+    // Load into Desmos (math lessons only)
+    const loadLessonBtn = document.getElementById('btn-load-lesson-desmos');
+    if (loadLessonBtn) {
+      loadLessonBtn.addEventListener('click', () => {
+        loadIntoDesmos(lesson.desmosExpressions, `Lesson ${lesson.num}`);
+      });
+    }
 
     // Quick Check submit
     const qcInput = document.getElementById('qc-input');
@@ -535,13 +540,15 @@
     const isSolved = state.solvedQuestions.includes(q.id);
     const isMarked = state.markedQuestions.includes(q.id);
     const elimSet = eliminatedMap[q.id] || new Set();
+    const isGrammar = q.topic === 'grammar';
+    const hasDesmos = Array.isArray(q.desmosExpressions) && q.desmosExpressions.length > 0;
 
     viewRoot.innerHTML = `
       <div class="bb-shell">
         <!-- Bluebook Top Exam Header -->
         <div class="bb-header">
           <div class="bb-section-info">
-            <span class="bb-section-title">Section 2, Module 2: Math</span>
+            <span class="bb-section-title">${isGrammar ? 'Section 1: Reading & Writing — Grammar' : 'Section 2, Module 2: Math'}</span>
             <select class="bb-topic-select" id="bb-topic-select" aria-label="Filter question topic">
               ${topics.map((t) => `
                 <option value="${t.id}" ${t.id === state.practiceTopic ? 'selected' : ''}>${t.label}</option>
@@ -623,16 +630,16 @@
 
             <div class="action-row">
               <button class="btn btn-primary" id="btn-check-q">Check Answer</button>
-              <button class="btn btn-secondary" id="btn-toggle-sol">${showSolution ? 'Hide Walkthrough' : 'Desmos Walkthrough'}</button>
-              <button class="btn btn-secondary" id="btn-load-q-desmos">Load Solution into Desmos</button>
+              <button class="btn btn-secondary" id="btn-toggle-sol">${showSolution ? 'Hide Walkthrough' : (isGrammar ? 'Grammar Rule Walkthrough' : 'Desmos Walkthrough')}</button>
+              ${hasDesmos ? '<button class="btn btn-secondary" id="btn-load-q-desmos">Load Solution into Desmos</button>' : ''}
             </div>
 
             <div id="q-feedback">
               ${answerChecked ? `
                 <div class="feedback-banner ${answerWasCorrect ? 'correct' : 'wrong'}">
                   ${answerWasCorrect
-                    ? '<strong>Correct!</strong> Check the Desmos walkthrough below if you want to compare setups.'
-                    : `<strong>Not quite.</strong> Correct answer: <code>${q.type === 'mcq' ? q.correctChoice : q.acceptedAnswers[0]}</code>. Check the Desmos walkthrough below.`}
+                    ? '<strong>Correct!</strong> Check the walkthrough below to review the rule.'
+                    : `<strong>Not quite.</strong> Correct answer: <code>${q.type === 'mcq' ? q.correctChoice : q.acceptedAnswers[0]}</code>. Check the walkthrough below.`}
                 </div>
               ` : ''}
             </div>
@@ -644,7 +651,7 @@
                   <span class="badge badge-neutral">Answer: ${q.type === 'mcq' ? q.correctChoice : q.acceptedAnswers[0]}</span>
                 </div>
 
-                <div class="section-label">Desmos Step-by-Step</div>
+                <div class="section-label">${isGrammar ? 'Grammar Rule Breakdown' : 'Desmos Step-by-Step'}</div>
                 <ol class="steps-list">
                   ${q.desmosSteps.map((s, i) => `
                     <li class="step-item">
@@ -654,7 +661,7 @@
                   `).join('')}
                 </ol>
 
-                <div class="callout callout-tip"><strong>By-Hand Backup:</strong> ${q.byHand}</div>
+                <div class="callout callout-tip"><strong>${isGrammar ? 'Quick Rule:' : 'By-Hand Backup:'}</strong> ${q.byHand}</div>
                 <div class="callout callout-warn"><strong>SAT Trap to Watch:</strong> ${q.trap}</div>
               </div>
             ` : ''}
@@ -812,9 +819,12 @@
       renderPractice();
     });
 
-    document.getElementById('btn-load-q-desmos').addEventListener('click', () => {
-      loadIntoDesmos(q.desmosExpressions, `Q${qIdx + 1} Solution`);
-    });
+    const loadQBtn = document.getElementById('btn-load-q-desmos');
+    if (loadQBtn) {
+      loadQBtn.addEventListener('click', () => {
+        loadIntoDesmos(q.desmosExpressions, `Q${qIdx + 1} Solution`);
+      });
+    }
 
     // Bottom Navigator Popover
     document.getElementById('bb-nav-trigger').addEventListener('click', () => {
@@ -1000,6 +1010,19 @@
             <li><strong>Inscribed shapes:</strong> Square diagonal = <code>s√2</code>; 30–60–90 rectangle = <code>s, s√3, 2s</code>.</li>
             <li><strong>Circle tangents:</strong> Equal tangents from outside point + radius ⊥ tangent = 90° right triangle.</li>
             <li><strong>3D scaling by k:</strong> Area × <code>k²</code>, Volume × <code>k³</code>.</li>
+          </ul>
+        </section>
+
+        <section class="cheat-card">
+          <h3>SAT Grammar Rules (All 7)</h3>
+          <ul class="cheat-list">
+            <li><strong>IC + IC:</strong> only <code>.</code>, <code>;</code>, <code>, FANBOYS</code>, or <code>:</code>. Never <code>, however,</code> (use <code>; however,</code>).</li>
+            <li><strong>Nonessential:</strong> match <code>, ... ,</code> or <code>— ... —</code>. Title + Name = <strong>no commas</strong>.</li>
+            <li><strong>Colons:</strong> full sentence BEFORE <code>:</code>. Never after <code>such as</code> or prepositions.</li>
+            <li><strong>Subject–Verb:</strong> cross out prepositional phrases; use the 3-to-1 singular/plural split.</li>
+            <li><strong>Verb Form:</strong> every clause needs a finite verb (not solo <code>-ing</code> or <code>to + verb</code>).</li>
+            <li><strong>Modifiers:</strong> opening phrase + comma → exact subject MUST come right after!</li>
+            <li><strong>Apostrophes:</strong> <code>its</code> = possessive, <code>it's</code> = it is; plural <code>s'</code> before noun, none before verb.</li>
           </ul>
         </section>
       </div>
